@@ -657,3 +657,25 @@
   .hero-home .finder { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero-home .finder label, .hero-home .finder select, .hero-home .finder .btn { min-width: 0; width: 100%; margin: 0; }
 }
+
+/* Phones (Nov 29): one-line banners, one-line swipe menu, free agent filters first */
+@media (max-width: 640px) {
+  .promo { font-size: 0; padding: 6px 12px; line-height: 1.3; }
+  .promo strong { font-size: .85rem; }
+  .promo span { font-size: .85rem; margin-left: 6px; }
+  .promo-support { font-size: 0; padding: 3px 12px; }
+  .promo-support::before { content: "Free for every player ·  "; font-size: .76rem; }
+  .promo-support span { font-size: .76rem; }
+  .topbar .wrap { flex-wrap: nowrap; padding-top: 6px; padding-bottom: 6px; }
+  .brand img { height: 40px; }
+  .nav { display: flex; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; width: auto; gap: 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; }
+  .linkbtn { white-space: normal; }
+  .fa-wrap { display: flex; flex-direction: column; }
+  .fa-wrap > .t-head { order: -3; }
+  .fa-wrap > #lead { order: -2; }
+  .fa-wrap > #fa-filters { order: -1; }
+  .fa-wrap > .fa-actions { gap: 4px 14px; margin: 12px 0 4px; font-size: .9rem; }
+  .fa-wrap > .fa-actions .btn, .fa-wrap > .fa-actions .linkbtn { background: none; border: 0; padding: 4px 0; color: var(--ball); text-decoration: underline; font-weight: 700; font-size: .9rem; min-height: 0; box-shadow: none; }
+}
