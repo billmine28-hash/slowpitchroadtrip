@@ -658,7 +658,8 @@
   .hero-home .finder label, .hero-home .finder select, .hero-home .finder .btn { min-width: 0; width: 100%; margin: 0; }
 }
 
-/* Phones (Nov 29): one-line banners, one-line swipe menu, free agent filters first */
+#filters .more-toggle { display: none; }
+/* Phones (Nov 29): one-line banners, menu in two rows of 4, free agent filters first, finder extra filters folded */
 @media (max-width: 640px) {
   .promo { font-size: 0; padding: 6px 12px; line-height: 1.3; }
   .promo strong { font-size: .85rem; }
@@ -666,11 +667,10 @@
   .promo-support { font-size: 0; padding: 3px 12px; }
   .promo-support::before { content: "Free for every player ·  "; font-size: .76rem; }
   .promo-support span { font-size: .76rem; }
-  .topbar .wrap { flex-wrap: nowrap; padding-top: 6px; padding-bottom: 6px; }
+  .topbar .wrap { flex-wrap: wrap; padding-top: 6px; padding-bottom: 4px; gap: 2px 12px; }
   .brand img { height: 40px; }
-  .nav { display: flex; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; width: auto; gap: 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { flex: 0 0 auto; }
+  .nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; width: 100%; gap: 0 8px; }
+  .nav a { padding: 5px 0; font-size: .84rem; white-space: nowrap; text-align: center; }
   .linkbtn { white-space: normal; }
   .fa-wrap { display: flex; flex-direction: column; }
   .fa-wrap > .t-head { order: -3; }
@@ -678,4 +678,11 @@
   .fa-wrap > #fa-filters { order: -1; }
   .fa-wrap > .fa-actions { gap: 4px 14px; margin: 12px 0 4px; font-size: .9rem; }
   .fa-wrap > .fa-actions .btn, .fa-wrap > .fa-actions .linkbtn { background: none; border: 0; padding: 4px 0; color: var(--ball); text-decoration: underline; font-weight: 700; font-size: .9rem; min-height: 0; box-shadow: none; }
+  #filters .more-toggle { display: block; width: 100%; }
+  #filters:not(.open) .more-f { display: none; }
+  #count { color: var(--white); font-weight: 700; font-size: 1rem; }
+}
+@media (max-width: 380px) {
+  .nav { gap: 0 4px; }
+  .nav a { font-size: .76rem; }
 }

@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>.btn[hidden]{display:none}</style>
 </head>
 <body>
@@ -64,15 +64,15 @@
       <form class="filters" id="filters" onsubmit="return false" aria-label="Filter tournaments">
         <div class="field"><label for="f-state">State</label><select id="f-state"><option value="">All states</option></select></div>
         <div class="field"><label for="f-month">Month</label><select id="f-month"><option value="">Any month</option></select></div>
-        <div class="field"><label for="f-org">Organization</label><select id="f-org"><option value="">All organizations</option></select></div>
-        <div class="field"><label for="f-type">Type</label><select id="f-type"><option value="">All events</option><option value="main">Championships and qualifiers</option><option value="rec">Recreational</option></select></div>
-        <div class="field"><label for="f-women">Women's divisions</label><select id="f-women"><option value="">All tournaments</option><option value="1">Has women's divisions</option></select></div>
+        <div class="field more-f"><label for="f-org">Organization</label><select id="f-org"><option value="">All organizations</option></select></div>
+        <div class="field more-f"><label for="f-type">Type</label><select id="f-type"><option value="">All events</option><option value="main">Championships and qualifiers</option><option value="rec">Recreational</option></select></div>
+        <div class="field more-f"><label for="f-women">Women's divisions</label><select id="f-women"><option value="">All tournaments</option><option value="1">Has women's divisions</option></select></div>
         <div class="field"><label for="f-div">Division</label><select id="f-div"><option value="">All divisions</option></select></div>
-        <div class="field"><label for="f-zip">Your ZIP code</label><input id="f-zip" inputmode="numeric" maxlength="5" placeholder="15825" autocomplete="postal-code"></div>
-        <div class="field"><label for="f-miles">Within</label><select id="f-miles"><option value="">Any distance</option><option value="150">150 miles</option><option value="300">300 miles</option><option value="500">500 miles</option><option value="1000">1,000 miles</option></select></div>
-        <div class="field"><button type="button" class="btn-reset" id="f-geo">Use my location</button></div>
+        <div class="field more-f"><label for="f-zip">Your ZIP code</label><input id="f-zip" inputmode="numeric" maxlength="5" placeholder="15825" autocomplete="postal-code"></div>
+        <div class="field more-f"><label for="f-miles">Within</label><select id="f-miles"><option value="">Any distance</option><option value="150">150 miles</option><option value="300">300 miles</option><option value="500">500 miles</option><option value="1000">1,000 miles</option></select></div>
+        <div class="field more-f"><button type="button" class="btn-reset" id="f-geo">Use my location</button></div>
         <div class="field search"><label for="f-q">Search by name or city</label><input id="f-q" type="search" placeholder="Try a city or tournament name" autocomplete="off"></div>
-        <div class="field sort-mobile">
+        <div class="field sort-mobile more-f">
           <label for="f-sort">Sort by</label>
           <select id="f-sort">
             <option value="start:asc">Date, soonest first</option>
@@ -81,7 +81,8 @@
             <option value="dist:asc" id="sort-dist" hidden>Distance, nearest first</option>
           </select>
         </div>
-        <div class="field"><button type="button" class="btn-reset" id="reset">Clear filters</button></div>
+        <div class="field"><button type="button" class="btn-reset more-toggle" id="more-filters" aria-expanded="false" aria-controls="filters">More filters</button></div>
+        <div class="field more-f"><button type="button" class="btn-reset" id="reset">Clear filters</button></div>
       </form>
 
       <p class="updated" id="count" aria-live="polite"></p>
@@ -145,7 +146,7 @@
     { name: "Southeastern Spring National", lat: 34.05, lon: -81.03, org: "ISSA", start: "2027-03-16", end: "2027-03-21", city: "Elgin / Columbia", state: "SC", loc: "", divs: ["40+", "50+", "55+", "60+", "65+", "70+", "75+", "80+", "85+"], more: false, url: "https://www.seniorsoftball.org/issa-southeastern-usa-championships.html", checked: "2026-11-12" },
     { name: "Myrtle Beach USA Championships", lat: 33.69, lon: -78.89, org: "ISSA", start: "2027-04-02", end: "2027-04-07", city: "Myrtle Beach", state: "SC", loc: "", divs: ["40+", "50+", "55+", "60+", "65+", "70+", "75+", "80+", "85+"], more: false, url: "https://www.seniorsoftball.org/issa-myrtle-beach-usa-championships.html", checked: "2026-11-15" },
     { name: "Western USA Championships", lat: 31.1, lon: -97.34, org: "ISSA", start: "2027-04-23", end: "2027-04-25", city: "Temple", state: "TX", loc: "", divs: [], more: true, url: "https://www.seniorsoftball.org/issa-western-usa-championships.html", checked: "2026-11-12" },
-    { name: "40th Annual Down Syndrome Benefit Senior Softball Tournament", org: "Director", women: "40+, 50+, 60+", lat: 37.6, lon: -77.45, start: "2027-04-24", end: "2027-04-25", city: "Henrico", state: "VA", loc: "", divs: ["40+", "50+", "60+"], more: false, url: "mailto:rvasoftball@yahoo.com", checked: "2026-11-19" },
+    { name: "40th Annual Down Syndrome Benefit Senior Softball Tournament", org: "Director", women: "40+", lat: 37.6, lon: -77.45, start: "2027-04-22", end: "2027-04-25", city: "Glen Allen", state: "VA", loc: "Dorey Park & Ironbridge Park, Glen Allen, VA", divs: ["40+", "50+", "60+", "70+"], more: false, url: "mailto:rvasoftball@yahoo.com", checked: "2026-11-29" },
     { name: "Eastern Spring National", lat: 35.23, lon: -80.84, org: "ISSA", start: "2027-04-28", end: "2027-05-02", city: "Charlotte / Lake Norman", state: "NC", loc: "", divs: ["70+", "75+", "80+", "85+"], more: true, url: "https://www.seniorsoftball.org/issa-spring-national.html", checked: "2026-11-12" },
     { name: "Women's Spring National", lat: 35.58, lon: -80.81, org: "ISSA", women: "40+ through 80+", start: "2027-04-30", end: "2027-05-02", city: "Mooresville", state: "NC", loc: "", divs: [], more: false, ages: "Women 40+ through 80+", url: "https://www.seniorsoftball.org/issa-womens-spring-national.html", checked: "2026-11-12" },
     { name: "Southern USA Championships", lat: 32.61, lon: -85.48, org: "ISSA", start: "2027-05-12", end: "2027-05-16", city: "Auburn", state: "AL", loc: "", divs: ["70+", "75+", "80+", "85+"], more: true, url: "https://www.seniorsoftball.org/issa-southern-usa-championships.html", checked: "2026-11-12" },
@@ -743,6 +744,17 @@
   // Event structured data now lives on each events/*.html page (one complete copy per event).
   readUrl();
   render();
+  // Phones: extra filters fold behind "More filters"; open it if one of them is already in use.
+  (function () {
+    var form = $("filters"), btn = $("more-filters");
+    function setOpen(o) { form.classList.toggle("open", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); btn.textContent = o ? "Fewer filters" : "More filters"; }
+    btn.addEventListener("click", function () { setOpen(!form.classList.contains("open")); });
+    setOpen(!!(els.org.value || els.type.value || els.women.value || els.zip.value || els.miles.value));
+  })();
+  // Arriving from a search (home page or a shared link): bring the count and the results to the top.
+  if (/[?&](state|month|div|org|type|women|q)=/.test(location.search) && !location.hash) {
+    setTimeout(function () { var c = $("count"); if (c) c.scrollIntoView({ block: "start" }); }, 50);
+  }
 })();
 </script>
 
