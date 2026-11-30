@@ -155,9 +155,19 @@
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
   function hdr(extra) { var h = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }; for (var k in extra) h[k] = extra[k]; return h; }
 
+  // People type their state many ways ("pa", "Pa.", "Pennsylvania"). Filter on one code; what they typed is still what shows.
+  var STATE_NAMES = ("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NS Nova Scotia|ON Ontario|QC Quebec|SK Saskatchewan").split("|");
+  var STATE_CODES = {};
+  STATE_NAMES.forEach(function (p) { var code = p.slice(0, 2); STATE_CODES[code.toLowerCase()] = code; STATE_CODES[p.slice(3).toLowerCase()] = code; });
+  function stateCodes(s) {
+    var parts = String(s || "").replace(/\./g, "").replace(/,?\s*canada\s*$/i, "").split(/[\/,&]/);
+    return uniq(parts.map(function (p) { p = p.trim(); return STATE_CODES[p.toLowerCase()] || p; }));
+  }
+  function allStates(list) { return uniq([].concat.apply([], list.map(function (x) { return stateCodes(x.state); }))).sort(); }
+
   function fillFilters() {
     $("fa-state").length = 1; $("fa-div").length = 1;
-    uniq(AGENTS.map(function (a) { return a.state; })).sort().forEach(function (s) { $("fa-state").add(new Option(s, s)); });
+    allStates(AGENTS).forEach(function (s) { $("fa-state").add(new Option(s, s)); });
     uniq(AGENTS.map(function (a) { return a.div; })).sort().forEach(function (d) { $("fa-div").add(new Option(d, d)); });
   }
 
@@ -204,7 +214,7 @@
   function render() {
     var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value;
     var list = AGENTS.filter(function (a) {
-      if (st && a.state !== st) return false;
+      if (st && stateCodes(a.state).indexOf(st) < 0) return false;
       if (dv && a.div !== dv) return false;
       if (q && (a.name + " " + a.city + " " + a.positions).toLowerCase().indexOf(q) < 0) return false;
       return true;
@@ -233,7 +243,7 @@
       .then(function (rows) {
         TEAMS = rows;
         $("tm-state").length = 1; $("tm-div").length = 1;
-        uniq(TEAMS.map(function (t) { return t.state; })).sort().forEach(function (s) { $("tm-state").add(new Option(s, s)); });
+        allStates(TEAMS).forEach(function (s) { $("tm-state").add(new Option(s, s)); });
         uniq(TEAMS.map(function (t) { return t.division; })).sort().forEach(function (d) { $("tm-div").add(new Option(d, d)); });
         renderTeams();
       })
@@ -242,7 +252,7 @@
   function renderTeams() {
     var q = $("tm-q").value.toLowerCase(), st = $("tm-state").value, dv = $("tm-div").value;
     var list = TEAMS.filter(function (t) {
-      if (st && t.state !== st) return false;
+      if (st && stateCodes(t.state).indexOf(st) < 0) return false;
       if (dv && t.division !== dv) return false;
       if (q && ((t.team || "") + " " + (t.city || "") + " " + (t.positions_needed || "")).toLowerCase().indexOf(q) < 0) return false;
       return true;
