@@ -118,6 +118,7 @@
         <button type="button" class="btn" id="sp-send">Add my team to the list</button>
         <p class="updated" id="sp-note-msg" aria-live="polite"></p>
       </form>
+      <div class="sp-box" id="sp-done" hidden tabindex="-1" role="status"><h2 style="margin-top:0">You're on the list</h2><p id="sp-done-msg"></p><p>You don't need to send it again. <a href="team-sponsorship.html">Sign up another team</a></p></div>
       <p class="updated">Only we see what you send. Your name, email and phone are never shown on the site, and we use them only to contact you about sponsorship. Businesses that want to sponsor a team can write to <a href="mailto:slowpitchroadtrip@yahoo.com">slowpitchroadtrip@yahoo.com</a>.</p>
     </div>
   </section>
@@ -157,15 +158,17 @@
   var $ = function (id) { return document.getElementById(id); };
   var btn = $("sp-send"), note = $("sp-note-msg");
   function checked(name) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; }); }
-  function need(id, msg) { var el = $(id); if (!el.value.trim()) { note.textContent = msg; el.focus(); return false; } return true; }
+  // Show a problem right at the field (on phones the message under the button is off screen once the field gets focus).
+  function fail(el, msg) { note.textContent = msg; el.setCustomValidity(msg); el.reportValidity(); el.focus(); el.addEventListener("input", function () { el.setCustomValidity(""); }, { once: true }); el.addEventListener("change", function () { el.setCustomValidity(""); }, { once: true }); return false; }
+  function need(id, msg) { var el = $(id); if (!el.value.trim()) return fail(el, msg); return true; }
   btn.addEventListener("click", function () {
     if ($("sp-site").value) return; // spam trap
     if (!need("sp-team", "Please enter your team's name.") || !need("sp-name", "Please enter your name.") || !need("sp-email", "Please enter an email so we can reach you.") || !need("sp-city", "Please enter your team's home city.") || !need("sp-state", "Please enter your state.")) return;
     var email = $("sp-email").value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = "That email doesn't look right."; $("sp-email").focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail($("sp-email"), "That email doesn't look right.");
     var players = parseInt($("sp-players").value, 10);
-    if (!(players >= 1 && players <= 40)) { note.textContent = "Please enter how many players are on the roster (1 to 40)."; $("sp-players").focus(); return; }
-    if (!$("sp-agree").checked) { note.textContent = "Please check the box to agree to the admin fee and disclaimer."; $("sp-agree").focus(); return; }
+    if (!(players >= 1 && players <= 40)) return fail($("sp-players"), "Please enter how many players are on the roster (1 to 40).");
+    if (!$("sp-agree").checked) return fail($("sp-agree"), "Please check the box to agree to the admin fee and disclaimer.");
     var orgs = checked("org"); var other = $("sp-org-other").value.trim(); if (other) orgs.push(other);
     var row = {
       team: $("sp-team").value.trim(), contact_name: $("sp-name").value.trim(), role: $("sp-role").value,
@@ -179,8 +182,10 @@
     fetch(SUPABASE_URL + "/rest/v1/team_interest", { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        $("sp-form").reset();
-        note.textContent = "Thanks! " + row.team + " is on the list. We'll be in touch if a sponsor is interested in your team.";
+        // Replace the form with a clear thank-you and scroll to it, so nobody thinks it cleared and sends again.
+        $("sp-form").reset(); $("sp-form").hidden = true; note.textContent = "";
+        $("sp-done-msg").textContent = "Thanks! " + row.team + " is signed up. We'll be in touch if a sponsor is interested in your team.";
+        var done = $("sp-done"); done.hidden = false; done.scrollIntoView({ block: "center" }); done.focus({ preventScroll: true });
       })
       .catch(function () {
         note.innerHTML = "Sorry, that did not go through. Please try again, or email us at <a href=\"mailto:" + SITE_EMAIL + "\">" + SITE_EMAIL + "</a>.";
