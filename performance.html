@@ -41,6 +41,12 @@
   .log-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
   .film { max-width: 70ch; }
   .film li { margin-bottom: 8px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .step { background: var(--night-2); border-top: 4px solid var(--ball); border-radius: 4px; padding: 16px 20px 18px; }
+  .step h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; margin: 0 0 8px; }
+  .step p { margin: 0 0 10px; }
+  .step .ticks { margin: 0; color: var(--mist); font-size: .85rem; }
+  .watch-grid .watch-item:nth-child(n+3) { display: block; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -70,13 +76,86 @@
   <section id="performance" aria-labelledby="p-h">
     <div class="wrap">
       <h1 id="p-h">Performance Center</h1>
-      <p class="lede">Keep track of your swing between tournaments, film it so you can see it, and find training videos. Free, no sign-up.</p>
+      <p class="lede">Break down your swing, keep track of it between tournaments, film it so you can see it, and find training videos. Free, no sign-up.</p>
       <nav class="jump" aria-label="On this page">
+        <a href="#breakdown">Swing breakdown</a>
         <a href="#log">Swing log</a>
         <a href="#film">Film your swing</a>
         <a href="#videos">Videos</a>
         <a href="#training">Weight training</a>
       </nav>
+    </div>
+  </section>
+
+  <section id="breakdown" aria-labelledby="b-h">
+    <div class="wrap">
+      <h2 id="b-h">Swing breakdown</h2>
+      <p class="lede">Watch real swings broken down, then work through six steps, each with one thing to check.</p>
+      <p class="lede">Two senior hitters from Swing Makeover, and one conference-level player (not a senior) from League Night Softball.</p>
+      <div class="watch-grid wide">
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/wkA1QcaQopY" title="Rotation and extension: a 150 lb, 62 year old hitter" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Rotation and extension: a 150 lb, 62 year old hitter<br><span class="by">by <a href="https://www.youtube.com/@SWINGMAKEOVER" target="_blank" rel="noopener noreferrer">Swing Makeover</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/KuAPL6wBxuU" title="A 75 year old works on a lunging, uppercut swing" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>A 75 year old works on a lunging, uppercut swing<br><span class="by">by <a href="https://www.youtube.com/@SWINGMAKEOVER" target="_blank" rel="noopener noreferrer">Swing Makeover</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/ZUSEJbSWAiQ" title="Ryan Harvey Swing Breakdown: The Premier Power Hitter" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Ryan Harvey Swing Breakdown: The Premier Power Hitter<br><span class="by">by <a href="https://www.youtube.com/@LeagueNightSoftball" target="_blank" rel="noopener noreferrer">League Night Softball</a> &middot; conference player</span></figcaption>
+        </figure>
+      </div>
+      <p class="up-cta"><a class="btn ghost" href="https://www.youtube.com/@SWINGMAKEOVER/videos" target="_blank" rel="noopener noreferrer">More from Swing Makeover</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLtLY_HxBNaIstHF0RLUOp2v2U12YuCcZ-" target="_blank" rel="noopener noreferrer">More conference breakdowns</a></p>
+      <p class="updated">Every video belongs to its creator. Watch on YouTube and subscribe to support them.</p>
+      <h3 class="w-sub">Six steps to check</h3>
+      <ol class="steps">
+        <li class="step">
+          <h3>1. Stance</h3>
+          <p>Feet a little wider than your shoulders, knees soft. Hold the bat more in your fingers than deep in your palms, and keep your grip and shoulders relaxed.</p>
+          <p class="ask"><strong>Check:</strong> Could you hold this spot comfortably while you wait?</p>
+          <p class="ticks">In the log: &ldquo;Comfortable, balanced stance&rdquo;</p>
+        </li>
+        <li class="step">
+          <h3>2. Load and stride</h3>
+          <p>As the pitch goes up, settle into your back hip. Take a short, soft step and let your hands stay back while the front foot lands. With a high arc, there is no rush.</p>
+          <p class="ask"><strong>Check:</strong> Did you wait, with your hands still back when your front foot came down?</p>
+          <p class="ticks">In the log: &ldquo;Waited on the pitch&rdquo;</p>
+        </li>
+        <li class="step">
+          <h3>3. Hips go first</h3>
+          <p>Push into the ground with your back leg and turn your hips toward the pitcher. Let your front leg firm up so you turn around it instead of sliding past it. Your shoulders and hands follow.</p>
+          <p class="ask"><strong>Check:</strong> Did your hips start the swing, ahead of your hands?</p>
+          <p class="ticks">In the log: &ldquo;Hips turned with the swing&rdquo;</p>
+        </li>
+        <li class="step">
+          <h3>4. Contact</h3>
+          <p>Meet the ball out in front of the plate with your head still and your front leg firm. Pine Tar Press suggests striking the bottom half of the ball for backspin.</p>
+          <p class="ask"><strong>Check:</strong> Did you see the ball all the way to the bat?</p>
+          <p class="ticks">In the log: &ldquo;Eyes on the ball to contact&rdquo;</p>
+        </li>
+        <li class="step">
+          <h3>5. Extend through it</h3>
+          <p>Keep the barrel moving through the ball and reach long toward the field before your top hand rolls over. Rolling over early is a common thing to look for when you hit a lot of grounders.</p>
+          <p class="ask"><strong>Check:</strong> Did both arms reach out through the ball?</p>
+          <p class="ticks">In the log: &ldquo;Followed through&rdquo;</p>
+        </li>
+        <li class="step">
+          <h3>6. Finish</h3>
+          <p>Turn all the way so your chest faces the pitcher, with your weight on your front leg and your back foot up on its toe.</p>
+          <p class="ask"><strong>Check:</strong> Could you hold your finish for a two count?</p>
+          <p class="ticks">In the log: &ldquo;Balanced at the finish&rdquo;</p>
+        </li>
+      </ol>
+      <div class="film">
+        <h3 class="w-sub">What the research shows about legs and hips</h3>
+        <ul>
+          <li>In a <a href="https://digitalcommons.georgiasouthern.edu/health-kinesiology-facpubs/313" target="_blank" rel="noopener noreferrer">study of 13 college softball players (Williams and others, 2022)</a>, muscle activation measured in the stride leg&rsquo;s glute, hamstring and calf was about three to seven times higher during the swing than during the stride.</li>
+          <li>A <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6368" target="_blank" rel="noopener noreferrer">study of 3 recreational college baseball players (Lim and others, 2015)</a> found the swing moved in order: hips, then trunk, then bat.</li>
+        </ul>
+        <p class="updated">Both studies are small and looked at college-age players, not senior slowpitch. The steps above are general coaching ideas, partly drawing on <a href="https://pinetarpress.com/how-to-hit-a-slow-pitch-softball" target="_blank" rel="noopener noreferrer">Pine Tar Press: How to Hit a Slow Pitch Softball</a>. This is not medical advice. If a movement hurts, stop and talk with your doctor.</p>
+        <p><a href="#film">Film your swing</a> to see these steps, then note what felt right in the <a href="#log">swing log</a>.</p>
+      </div>
     </div>
   </section>
 
