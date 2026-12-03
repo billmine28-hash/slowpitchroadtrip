@@ -686,3 +686,7 @@
   .nav { gap: 0 4px; }
   .nav a { font-size: .76rem; }
 }
+
+/* two-line menu item */
+.nav { align-items: center; }
+.nav a.stack { text-align: center; line-height: 1.15; }

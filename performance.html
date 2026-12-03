@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Slowpitch Performance Center: Swing Log and Training Videos | Slowpitch Road Trip</title>
+<meta name="description" content="A free swing progress log for senior slowpitch players, tips for filming your swing, and training and hitting videos.">
+<link rel="canonical" href="https://slowpitchroadtrip.com/performance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slowpitch Road Trip">
+<meta property="og:title" content="Senior Slowpitch Performance Center: Swing Log and Training Videos | Slowpitch Road Trip">
+<meta property="og:description" content="A free swing progress log for senior slowpitch players, tips for filming your swing, and training and hitting videos.">
+<meta property="og:url" content="https://slowpitchroadtrip.com/performance.html">
+<meta property="og:image" content="https://slowpitchroadtrip.com/images/og-image-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=11">
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .jump a { border: 2px solid var(--night-3); background: var(--night-2); border-radius: 4px; padding: 10px 16px; font-weight: 800; text-decoration: none; }
+  .jump a:hover { border-color: var(--ball); }
+  .log-form .field input, .log-form .field select { min-width: 0; }
+  .log-form fieldset { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .log-form legend { font-weight: 800; font-size: .88rem; color: var(--ball); margin-bottom: 6px; padding: 0; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 18px; }
+  .check { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; flex: none; accent-color: var(--ball); }
+  .full { grid-column: 1 / -1; }
+  .form-msg { grid-column: 1 / -1; margin: 0; font-weight: 800; min-height: 1.5em; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 18px 0; }
+  .stat { background: var(--night-2); border-top: 4px solid var(--ball); border-radius: 4px; padding: 14px 16px; }
+  .stat b { display: block; font-family: var(--display); font-size: 2.1rem; line-height: 1.1; }
+  .stat span { color: var(--mist); font-size: .85rem; }
+  .entry { background: var(--night-2); border-radius: 4px; padding: 14px 16px; margin: 0 0 10px; }
+  .entry p { margin: 4px 0 0; color: var(--mist); overflow-wrap: anywhere; }
+  .entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; align-items: center; }
+  .link-btn { font: inherit; font-weight: 700; background: none; border: 0; color: var(--ball); text-decoration: underline; cursor: pointer; padding: 8px 0; min-height: 44px; }
+  .log-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+  .film { max-width: 70ch; }
+  .film li { margin-bottom: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<a class="promo" href="index.html#e-h"><strong>New senior tournaments by email</strong>, about once a month. Free, with a bonus Season Tracker. <span>Sign up &rarr;</span></a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Slowpitch Road Trip home"><img src="images/logo-small.png" alt="Slowpitch Road Trip logo" width="120" height="80"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="tournaments.html">Tournaments</a>
+      <a href="results.html">Results</a>
+      <a href="freeagents.html">Free agents</a>
+      <a href="reviews.html">Bat reviews</a>
+      <a href="performance.html" class="stack" aria-current="page">Performance<br>Center</a>
+      <a href="ratings.html">Ratings</a>
+      <a href="photos.html">Photos</a>
+      <a href="links.html">Links</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="subpage">
+  <section id="performance" aria-labelledby="p-h">
+    <div class="wrap">
+      <h1 id="p-h">Performance Center</h1>
+      <p class="lede">Keep track of your swing between tournaments, film it so you can see it, and find training videos. Free, no sign-up.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#log">Swing log</a>
+        <a href="#film">Film your swing</a>
+        <a href="#videos">Videos</a>
+        <a href="#training">Weight training</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="log" aria-labelledby="log-h">
+    <div class="wrap">
+      <h2 id="log-h">Swing progress log</h2>
+      <p class="lede">After batting practice or a game, write down what happened. Your entries are saved in this browser on this device. They are not sent to us. Clearing your browser data erases them, so download a copy now and then.</p>
+      <form class="filters log-form" id="logForm" novalidate>
+        <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" required></div>
+        <div class="field"><label for="f-where">Where</label><select id="f-where"><option>Batting practice</option><option>Game</option><option>Batting cage</option><option>Tee or soft toss</option></select></div>
+        <div class="field"><label for="f-swings">Swings counted</label><input type="number" id="f-swings" inputmode="numeric" min="1" max="999" step="1" placeholder="25"></div>
+        <div class="field"><label for="f-solid">Solid contact</label><input type="number" id="f-solid" inputmode="numeric" min="0" max="999" step="1" placeholder="15"></div>
+        <div class="field"><label for="f-dist">Longest ball, feet (optional)</label><input type="number" id="f-dist" inputmode="numeric" min="1" max="600" step="1"></div>
+        <div class="field"><label for="f-how">How you got the distance</label><select id="f-how"><option>Estimated</option><option>Paced off</option><option>Measured</option></select></div>
+        <fieldset>
+          <legend>Swing checkpoints that felt right today</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="cp" value="Comfortable, balanced stance"> Comfortable, balanced stance</label>
+            <label class="check"><input type="checkbox" name="cp" value="Waited on the pitch"> Waited on the pitch</label>
+            <label class="check"><input type="checkbox" name="cp" value="Eyes on the ball to contact"> Eyes on the ball to contact</label>
+            <label class="check"><input type="checkbox" name="cp" value="Hips turned with the swing"> Hips turned with the swing</label>
+            <label class="check"><input type="checkbox" name="cp" value="Followed through"> Followed through</label>
+            <label class="check"><input type="checkbox" name="cp" value="Balanced at the finish"> Balanced at the finish</label>
+          </div>
+        </fieldset>
+        <label class="check full"><input type="checkbox" id="f-hasRadar"> I have a radar that reads bat speed</label>
+        <div class="field" id="radarField" hidden><label for="f-speed">Best bat speed, mph</label><input type="number" id="f-speed" inputmode="decimal" min="1" max="150" step="0.1"></div>
+        <div class="field search"><label for="f-note">Notes (optional)</label><input type="text" id="f-note" maxlength="200" placeholder="Bat used, what you worked on, how you felt"></div>
+        <div class="full"><button type="submit" class="btn">Save entry</button></div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+      <noscript><p>The swing log needs JavaScript turned on.</p></noscript>
+
+      <div class="stats" id="stats" hidden></div>
+      <h3 class="w-sub" id="entries-h">Your entries</h3>
+      <p class="lede" id="empty">No entries yet. Your first one is your starting point.</p>
+      <div id="entries"></div>
+      <div class="log-actions" id="logActions" hidden>
+        <button type="button" class="btn ghost" id="download">Download my log (spreadsheet)</button>
+        <button type="button" class="link-btn" id="eraseAll">Erase all entries</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="film" aria-labelledby="film-h">
+    <div class="wrap film">
+      <h2 id="film-h">Film your swing</h2>
+      <p class="lede">A phone is enough. The aim is two clips you can compare from one month to the next.</p>
+      <ol>
+        <li><strong>Stay out of the line of fire.</strong> Never stand or set a phone where a batted ball or a thrown bat can reach it without a screen or fence in front.</li>
+        <li><strong>Hold the phone still.</strong> Use a tripod or fence mount, about waist high.</li>
+        <li><strong>Shoot two angles.</strong> One facing your chest as you stand in the box, and one from behind, looking toward the pitcher.</li>
+        <li><strong>Get your whole body and the bat in the picture,</strong> from your feet to the top of your swing.</li>
+        <li><strong>Use slow motion</strong> if your phone has it, and film in good light.</li>
+        <li><strong>Repeat the setup.</strong> Same spots, same distance, so a change you see is a change in your swing.</li>
+        <li><strong>Watch one thing at a time.</strong> Pick one checkpoint from the log, watch five swings for it, and note what you see.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="videos" aria-labelledby="v-h">
+    <div class="wrap">
+      <h2 id="v-h">Videos</h2>
+      <h3 class="w-sub">Senior softball training videos</h3>
+      <p class="lede">Bat speed and in-season training from Michael Hamilton. Every video belongs to its creator, so use the links to watch on YouTube and subscribe.</p>
+      <div class="watch-grid wide">
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/KRMFahT0wrU" title="Bat Speed Training for senior softball" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Bat Speed Training for senior softball<br><span class="by">by <a href="https://www.youtube.com/@MichaelHamilton5523" target="_blank" rel="noopener noreferrer">Michael Hamilton</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/qSjXBAzcgwc" title="Slowpitch bat speed training, Part #2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Slowpitch bat speed training, Part #2<br><span class="by">by <a href="https://www.youtube.com/@MichaelHamilton5523" target="_blank" rel="noopener noreferrer">Michael Hamilton</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/KUyEQ-IQXFY" title="Senior softball in season Training Program" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Senior softball in season Training Program<br><span class="by">by <a href="https://www.youtube.com/@MichaelHamilton5523" target="_blank" rel="noopener noreferrer">Michael Hamilton</a></span></figcaption>
+        </figure>
+      </div>
+      <h3 class="w-sub">Hitting lessons</h3>
+      <p class="lede">Slowpitch hitting instruction from Bob O&rsquo;Brien, &ldquo;Coach OB&rdquo;, who has many more on <a href="https://www.youtube.com/@obtv9489" target="_blank" rel="noopener noreferrer">his OBTV channel</a>. Every video belongs to its creator.</p>
+      <div class="watch-grid wide">
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/Zy2oS8ON1qw" title="Hitting Tips for all levels" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Hitting Tips for all levels<br><span class="by">by <a href="https://www.youtube.com/@obtv9489" target="_blank" rel="noopener noreferrer">Bob O&rsquo;Brien (Coach OB)</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/uOtoNC0NVNw" title="What’s the hardest pitch to hit in Slowpitch softball?" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>What’s the hardest pitch to hit in Slowpitch softball?<br><span class="by">by <a href="https://www.youtube.com/@obtv9489" target="_blank" rel="noopener noreferrer">Bob O&rsquo;Brien (Coach OB)</a></span></figcaption>
+        </figure>
+        <figure class="watch-item">
+          <div class="watch-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/mKb88iHcW64" title="Hit Strikes: The Simple Key To Hitting" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption>Hit Strikes: The Simple Key To Hitting<br><span class="by">by <a href="https://www.youtube.com/@obtv9489" target="_blank" rel="noopener noreferrer">Bob O&rsquo;Brien (Coach OB)</a></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="training" aria-labelledby="t-h">
+    <div class="wrap">
+      <h2 id="t-h">Weight training</h2>
+      <p class="lede">Weight training channels and articles for slowpitch players. All links open in a new tab.</p>
+      <div class="link-groups">
+        <div class="link-group">
+          <h3>Weight training</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/@FA50official" target="_blank" rel="noopener noreferrer">FA50</a></li>
+            <li><a href="https://www.youtube.com/@HT-Physio" target="_blank" rel="noopener noreferrer">Will Harlow, Over-Fifties Physio</a></li>
+            <li><a href="https://www.youtube.com/@FunkRoberts" target="_blank" rel="noopener noreferrer">Funk Roberts</a></li>
+            <li><a href="https://www.youtube.com/@elderfitTV" target="_blank" rel="noopener noreferrer">ElderfitTV</a></li>
+            <li><a href="https://www.youtube.com/@WalkerFitMuscle" target="_blank" rel="noopener noreferrer">WalkerFitMuscle</a></li>
+            <li><a href="https://www.youtube.com/@SnapSoftball" target="_blank" rel="noopener noreferrer">Snap Softball</a></li>
+            <li><a href="https://thehittingvault.com/softball-workouts-for-more-power/" target="_blank" rel="noopener noreferrer">The Hitting Vault: softball workouts for more power</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="updated">These are other people&rsquo;s channels, listed for general fitness information. It is not medical advice. Check with your doctor before you start a new exercise program, especially after an injury.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Independent directory of listed events. Not an official association schedule. Confirm details with the organizer before booking.</p>
+    <p>Slowpitch Road Trip is not affiliated with any tournament organization named on this site. Names are used only to identify the organizer.</p>
+    <p><a href="reps.html">Equipment reps and industry contacts</a></p>
+    <p><a href="feedback.html">Send feedback</a></p>
+    <p><a href="https://ko-fi.com/slowpitchroadtrip" target="_blank" rel="noopener noreferrer">Help keep the page running</a></p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms of use</a> &middot; <a href="accessibility.html">Accessibility</a></p>
+    <p>Contact: <a href="mailto:slowpitchroadtrip@yahoo.com">slowpitchroadtrip@yahoo.com</a></p>
+  </div>
+</footer>
+
+<script data-goatcounter="https://slowpitchroadtrip.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var KEY = "srt-swing-log";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("logForm");
+
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+  function today() {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  function nice(s) {
+    var p = s.split("-");
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function num(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
+  function pct(e) { return e.swings ? Math.round(100 * e.solid / e.swings) : null; }
+
+  function stat(box, value, label) {
+    var d = el("div", undefined, "stat");
+    d.appendChild(el("b", value));
+    d.appendChild(el("span", label));
+    box.appendChild(d);
+  }
+
+  function render() {
+    var list = load().sort(function (a, b) { return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1); });
+    var box = $("entries"), stats = $("stats");
+    box.textContent = ""; stats.textContent = "";
+    $("empty").hidden = list.length > 0;
+    $("logActions").hidden = list.length === 0;
+    stats.hidden = list.length === 0;
+    if (!list.length) return;
+
+    stat(stats, String(list.length), list.length === 1 ? "entry" : "entries");
+    var rated = list.filter(function (e) { return e.swings; });
+    if (rated.length) {
+      var earlier = rated.slice(1);
+      var label = "solid contact, latest";
+      if (earlier.length) {
+        var s = 0, t = 0;
+        earlier.forEach(function (e) { s += e.solid; t += e.swings; });
+        label += " (earlier entries: " + Math.round(100 * s / t) + "%)";
+      }
+      stat(stats, pct(rated[0]) + "%", label);
+    }
+    var dist = list.filter(function (e) { return e.dist; }).sort(function (a, b) { return b.dist - a.dist; })[0];
+    if (dist) stat(stats, dist.dist + " ft", "longest ball, " + dist.how.toLowerCase() + ", " + nice(dist.date));
+    var fast = list.filter(function (e) { return e.speed; }).sort(function (a, b) { return b.speed - a.speed; })[0];
+    if (fast) stat(stats, fast.speed + " mph", "best bat speed, " + nice(fast.date));
+
+    list.forEach(function (e) {
+      var card = el("div", undefined, "entry");
+      var top = el("div", undefined, "entry-top");
+      top.appendChild(el("strong", nice(e.date) + " · " + e.where));
+      var del = el("button", "Delete", "link-btn");
+      del.type = "button";
+      del.setAttribute("aria-label", "Delete entry from " + nice(e.date));
+      del.addEventListener("click", function () {
+        if (!confirm("Delete the entry from " + nice(e.date) + "?")) return;
+        save(load().filter(function (x) { return x.id !== e.id; }));
+        render();
+      });
+      top.appendChild(del);
+      card.appendChild(top);
+      var bits = [];
+      if (e.swings) bits.push(e.solid + " of " + e.swings + " solid (" + pct(e) + "%)");
+      if (e.dist) bits.push("longest " + e.dist + " ft, " + e.how.toLowerCase());
+      if (e.speed) bits.push("bat speed " + e.speed + " mph");
+      if (bits.length) card.appendChild(el("p", bits.join(" · ")));
+      if (e.cp.length) card.appendChild(el("p", "Felt right: " + e.cp.join(", ")));
+      if (e.note) card.appendChild(el("p", e.note));
+      box.appendChild(card);
+    });
+  }
+
+  function problem(e) {
+    if (!e.date) return "Pick a date.";
+    if ((e.swings === null) !== (e.solid === null)) return "Fill in both swings counted and solid contact, or leave both blank.";
+    if (e.swings !== null && !(Number.isInteger(e.swings) && e.swings >= 1 && e.swings <= 999)) return "Swings counted should be a whole number from 1 to 999.";
+    if (e.solid !== null && !(Number.isInteger(e.solid) && e.solid >= 0 && e.solid <= e.swings)) return "Solid contact can’t be more than swings counted.";
+    if (e.dist !== null && !(e.dist >= 1 && e.dist <= 600)) return "Distance should be from 1 to 600 feet.";
+    if (e.speed !== null && !(e.speed >= 1 && e.speed <= 150)) return "Bat speed should be from 1 to 150 mph.";
+    if (e.swings === null && e.dist === null && e.speed === null && !e.cp.length && !e.note) return "Add at least one thing about this session.";
+    return "";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var bad = Array.prototype.some.call(form.querySelectorAll("input[type=number]"), function (i) { return i.validity.badInput; });
+    var e = {
+      id: Date.now(), date: $("f-date").value, where: $("f-where").value,
+      swings: num("f-swings"), solid: num("f-solid"), dist: num("f-dist"), how: $("f-how").value,
+      speed: $("f-hasRadar").checked ? num("f-speed") : null,
+      cp: Array.prototype.map.call(form.querySelectorAll("input[name=cp]:checked"), function (c) { return c.value; }),
+      note: $("f-note").value.trim()
+    };
+    var msg = bad ? "Check the number boxes." : problem(e);
+    if (!msg) {
+      var list = load(); list.push(e);
+      if (save(list)) {
+        var radar = $("f-hasRadar").checked;
+        form.reset(); $("f-date").value = today(); setRadar(radar);
+        render(); msg = "Saved.";
+      } else msg = "This browser would not save the entry. Private browsing can block saving.";
+    }
+    $("formMsg").textContent = msg;
+  });
+
+  function setRadar(on) {
+    $("f-hasRadar").checked = on;
+    $("radarField").hidden = !on;
+    try { localStorage.setItem(KEY + "-radar", on ? "1" : ""); } catch (e) {}
+  }
+  $("f-hasRadar").addEventListener("change", function () { setRadar(this.checked); });
+
+  $("download").addEventListener("click", function () {
+    var cell = function (v) {
+      var s = v === null || v === undefined ? "" : String(v);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    var rows = [["Date", "Where", "Swings", "Solid contact", "Longest ball (ft)", "Distance method", "Bat speed (mph)", "Checkpoints", "Notes"]];
+    load().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (e) {
+      rows.push([e.date, e.where, e.swings, e.solid, e.dist, e.dist ? e.how : "", e.speed, e.cp.join("; "), e.note]);
+    });
+    var blob = new Blob(["﻿" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "swing-log.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  $("eraseAll").addEventListener("click", function () {
+    if (!confirm("Erase every entry in your swing log? This can’t be undone.")) return;
+    save([]); render(); $("formMsg").textContent = "Log erased.";
+  });
+
+  $("f-date").value = today();
+  try { setRadar(localStorage.getItem(KEY + "-radar") === "1"); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
