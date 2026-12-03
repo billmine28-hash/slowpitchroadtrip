@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -212,6 +212,22 @@
     $("tm-empty").hidden = !tmNone || faNone;
   }
 
+  /* Display only: fix entries typed all lower case or all capitals. Mixed case is left as typed. */
+  function tidy(s) {
+    s = String(s || "").trim();
+    if (!s || (s !== s.toLowerCase() && (s !== s.toUpperCase() || s.length < 4))) return s;
+    return s.toLowerCase().replace(/(^|[\s\-\/.(])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+  }
+  function tidyPlace(city, state) {
+    var c = String(city || "").trim(), st = String(state || "").trim();
+    st = /^[a-z]{2}([\/, ]+[a-z]{2})*$/i.test(st) ? st.toUpperCase() : tidy(st);
+    var m = c.match(/^(.*?),\s*([a-z]{2})$/i);
+    if (m) { c = tidy(m[1]); if (m[2].toUpperCase() !== st) c += ", " + m[2].toUpperCase(); else return c + ", " + st; }
+    else c = tidy(c);
+    c = c.replace(/(^|[\s\-])([a-z])/g, function (m, p, l) { return p + l.toUpperCase(); });
+    return [c, st].filter(Boolean).join(", ");
+  }
+
   function render() {
     var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value;
     var list = AGENTS.filter(function (a) {
@@ -224,8 +240,8 @@
     $("fa-count").textContent = AGENTS.length ? list.length + " free agent" + (list.length === 1 ? "" : "s") + " found" : "";
     $("fa-list").innerHTML = list.map(function (a) {
       var sub = encodeURIComponent("Free agent: tournament team?");
-      return '<article class="fa-card"><h3>' + esc(a.name) + '</h3>' +
-        '<p><span class="chip">' + esc(a.div) + '</span> ' + esc((a.city ? a.city + ", " : "") + a.state) + '</p>' +
+      return '<article class="fa-card"><h3>' + esc(tidy(a.name)) + '</h3>' +
+        '<p><span class="chip">' + esc(a.div) + '</span> ' + esc(tidyPlace(a.city, a.state)) + '</p>' +
         (a.positions ? '<p><strong>Plays:</strong> ' + esc(a.positions) + '</p>' : '') +
         (a.travel ? '<p><strong>Travel:</strong> ' + esc(a.travel) + '</p>' : '') +
         (a.note ? '<p>' + esc(a.note) + '</p>' : '') +

@@ -669,8 +669,8 @@
   .promo-support span { font-size: .76rem; }
   .topbar .wrap { flex-wrap: wrap; padding-top: 6px; padding-bottom: 4px; gap: 2px 12px; }
   .brand img { height: 40px; }
-  .nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; width: 100%; gap: 0 8px; }
-  .nav a { padding: 5px 0; font-size: .84rem; white-space: nowrap; text-align: center; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; gap: 0 14px; }
+  .nav a { padding: 5px 0; font-size: .8rem; white-space: nowrap; text-align: center; }
   .linkbtn { white-space: normal; }
   .fa-wrap { display: flex; flex-direction: column; }
   .fa-wrap > .t-head { order: -3; }
@@ -683,9 +683,11 @@
   #count { color: var(--white); font-weight: 700; font-size: 1rem; }
 }
 @media (max-width: 380px) {
-  .nav { gap: 0 4px; }
-  .nav a { font-size: .76rem; }
+  .nav { gap: 0 10px; }
+  .nav a { font-size: .72rem; }
 }
+
+.ev-note { display: block; font-weight: 400; font-size: .82rem; line-height: 1.35; margin-top: 4px; max-width: 34ch; }
 
 /* two-line menu item */
 .nav { align-items: center; }

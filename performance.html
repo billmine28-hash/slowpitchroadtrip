@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <style>
   .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
   .jump a { border: 2px solid var(--night-3); background: var(--night-2); border-radius: 4px; padding: 10px 16px; font-weight: 800; text-decoration: none; }
@@ -78,12 +78,53 @@
       <h1 id="p-h">Performance Center</h1>
       <p class="lede">Break down your swing, keep track of it between tournaments, film it so you can see it, and find training videos. Free, no sign-up.</p>
       <nav class="jump" aria-label="On this page">
-        <a href="#breakdown">Swing breakdown</a>
         <a href="#log">Swing log</a>
+        <a href="#breakdown">Swing breakdown</a>
         <a href="#film">Film your swing</a>
         <a href="#videos">Videos</a>
         <a href="#training">Weight training</a>
       </nav>
+    </div>
+  </section>
+
+  <section id="log" aria-labelledby="log-h">
+    <div class="wrap">
+      <h2 id="log-h">Swing log</h2>
+      <p class="lede">After batting practice or a game, write down what happened. Your entries are saved in this browser on this device. They are not sent to us. Clearing your browser data erases them, so download a copy now and then. The checkpoints match the six steps in the <a href="#breakdown">swing breakdown</a>.</p>
+      <form class="filters log-form" id="logForm" novalidate>
+        <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" required></div>
+        <div class="field"><label for="f-where">Where</label><select id="f-where"><option>Batting practice</option><option>Game</option><option>Batting cage</option><option>Tee or soft toss</option></select></div>
+        <div class="field"><label for="f-swings">Swings counted</label><input type="number" id="f-swings" inputmode="numeric" min="1" max="999" step="1" placeholder="25"></div>
+        <div class="field"><label for="f-solid">Solid contact</label><input type="number" id="f-solid" inputmode="numeric" min="0" max="999" step="1" placeholder="15"></div>
+        <div class="field"><label for="f-dist">Longest ball, feet (optional)</label><input type="number" id="f-dist" inputmode="numeric" min="1" max="600" step="1"></div>
+        <div class="field"><label for="f-how">How you got the distance</label><select id="f-how"><option>Estimated</option><option>Paced off</option><option>Measured</option></select></div>
+        <fieldset>
+          <legend>Swing checkpoints that felt right today</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="cp" value="Comfortable, balanced stance"> Comfortable, balanced stance</label>
+            <label class="check"><input type="checkbox" name="cp" value="Waited on the pitch"> Waited on the pitch</label>
+            <label class="check"><input type="checkbox" name="cp" value="Hips turned with the swing"> Hips turned with the swing</label>
+            <label class="check"><input type="checkbox" name="cp" value="Eyes on the ball to contact"> Eyes on the ball to contact</label>
+            <label class="check"><input type="checkbox" name="cp" value="Followed through"> Followed through</label>
+            <label class="check"><input type="checkbox" name="cp" value="Balanced at the finish"> Balanced at the finish</label>
+          </div>
+        </fieldset>
+        <label class="check full"><input type="checkbox" id="f-hasRadar"> I have a radar that reads bat speed</label>
+        <div class="field" id="radarField" hidden><label for="f-speed">Best bat speed, mph</label><input type="number" id="f-speed" inputmode="decimal" min="1" max="150" step="0.1"></div>
+        <div class="field search"><label for="f-note">Notes (optional)</label><input type="text" id="f-note" maxlength="200" placeholder="Bat used, what you worked on, how you felt"></div>
+        <div class="full"><button type="submit" class="btn">Save entry</button></div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+      <noscript><p>The swing log needs JavaScript turned on.</p></noscript>
+
+      <div class="stats" id="stats" hidden></div>
+      <h3 class="w-sub" id="entries-h">Your entries</h3>
+      <p class="lede" id="empty">No entries yet. Your first one is your starting point.</p>
+      <div id="entries"></div>
+      <div class="log-actions" id="logActions" hidden>
+        <button type="button" class="btn ghost" id="download">Download my log (spreadsheet)</button>
+        <button type="button" class="link-btn" id="eraseAll">Erase all entries</button>
+      </div>
     </div>
   </section>
 
@@ -155,47 +196,6 @@
         </ul>
         <p class="updated">Both studies are small and looked at college-age players, not senior slowpitch. The steps above are general coaching ideas, partly drawing on <a href="https://pinetarpress.com/how-to-hit-a-slow-pitch-softball" target="_blank" rel="noopener noreferrer">Pine Tar Press: How to Hit a Slow Pitch Softball</a>. This is not medical advice. If a movement hurts, stop and talk with your doctor.</p>
         <p><a href="#film">Film your swing</a> to see these steps, then note what felt right in the <a href="#log">swing log</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="log" aria-labelledby="log-h">
-    <div class="wrap">
-      <h2 id="log-h">Swing progress log</h2>
-      <p class="lede">After batting practice or a game, write down what happened. Your entries are saved in this browser on this device. They are not sent to us. Clearing your browser data erases them, so download a copy now and then.</p>
-      <form class="filters log-form" id="logForm" novalidate>
-        <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" required></div>
-        <div class="field"><label for="f-where">Where</label><select id="f-where"><option>Batting practice</option><option>Game</option><option>Batting cage</option><option>Tee or soft toss</option></select></div>
-        <div class="field"><label for="f-swings">Swings counted</label><input type="number" id="f-swings" inputmode="numeric" min="1" max="999" step="1" placeholder="25"></div>
-        <div class="field"><label for="f-solid">Solid contact</label><input type="number" id="f-solid" inputmode="numeric" min="0" max="999" step="1" placeholder="15"></div>
-        <div class="field"><label for="f-dist">Longest ball, feet (optional)</label><input type="number" id="f-dist" inputmode="numeric" min="1" max="600" step="1"></div>
-        <div class="field"><label for="f-how">How you got the distance</label><select id="f-how"><option>Estimated</option><option>Paced off</option><option>Measured</option></select></div>
-        <fieldset>
-          <legend>Swing checkpoints that felt right today</legend>
-          <div class="checks">
-            <label class="check"><input type="checkbox" name="cp" value="Comfortable, balanced stance"> Comfortable, balanced stance</label>
-            <label class="check"><input type="checkbox" name="cp" value="Waited on the pitch"> Waited on the pitch</label>
-            <label class="check"><input type="checkbox" name="cp" value="Eyes on the ball to contact"> Eyes on the ball to contact</label>
-            <label class="check"><input type="checkbox" name="cp" value="Hips turned with the swing"> Hips turned with the swing</label>
-            <label class="check"><input type="checkbox" name="cp" value="Followed through"> Followed through</label>
-            <label class="check"><input type="checkbox" name="cp" value="Balanced at the finish"> Balanced at the finish</label>
-          </div>
-        </fieldset>
-        <label class="check full"><input type="checkbox" id="f-hasRadar"> I have a radar that reads bat speed</label>
-        <div class="field" id="radarField" hidden><label for="f-speed">Best bat speed, mph</label><input type="number" id="f-speed" inputmode="decimal" min="1" max="150" step="0.1"></div>
-        <div class="field search"><label for="f-note">Notes (optional)</label><input type="text" id="f-note" maxlength="200" placeholder="Bat used, what you worked on, how you felt"></div>
-        <div class="full"><button type="submit" class="btn">Save entry</button></div>
-        <p class="form-msg" id="formMsg" role="status"></p>
-      </form>
-      <noscript><p>The swing log needs JavaScript turned on.</p></noscript>
-
-      <div class="stats" id="stats" hidden></div>
-      <h3 class="w-sub" id="entries-h">Your entries</h3>
-      <p class="lede" id="empty">No entries yet. Your first one is your starting point.</p>
-      <div id="entries"></div>
-      <div class="log-actions" id="logActions" hidden>
-        <button type="button" class="btn ghost" id="download">Download my log (spreadsheet)</button>
-        <button type="button" class="link-btn" id="eraseAll">Erase all entries</button>
       </div>
     </div>
   </section>

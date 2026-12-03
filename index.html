@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -76,6 +76,7 @@
       <p class="lede" id="up-lede">The next senior events on the calendar.</p>
       <div class="up-grid" id="up-grid"></div>
       <p class="up-cta"><a class="btn" href="tournaments.html" id="up-all">See all tournaments</a></p>
+      <p class="up-cta"><strong>Going to SSUSA Vegas Worlds in 2027?</strong> <a href="vegas-worlds.html">Division dates, ballparks and trip tools</a></p>
     </div>
   </section>
 
@@ -403,7 +404,7 @@ document.querySelectorAll(".deal-code .copy").forEach(function (b) {
     var next = live[0], days = Math.round((d(next.start) - now) / 86400000);
     var a = d(next.start), b = d(next.end);
     document.getElementById("g-name").textContent = next.name;
-    document.getElementById("g-when").textContent = MON[a.getMonth()] + " " + a.getDate() + (next.end !== next.start ? "–" + (b.getMonth() !== a.getMonth() ? MON[b.getMonth()] + " " : "") + b.getDate() : "") + " · " + (next.loc || (next.city ? next.city + ", " : "") + next.state);
+    document.getElementById("g-when").textContent = (next.org && next.org !== "Director" ? next.org + " · " : "") + MON[a.getMonth()] + " " + a.getDate() + (next.end !== next.start ? "–" + (b.getMonth() !== a.getMonth() ? MON[b.getMonth()] + " " : "") + b.getDate() : "") + " · " + (next.loc || (next.city ? next.city + ", " : "") + next.state);
     if (days <= 0) { document.getElementById("g-days").textContent = "Now"; document.getElementById("g-days-lab").textContent = "in progress"; }
     else { document.getElementById("g-days").textContent = days; document.getElementById("g-days-lab").textContent = days === 1 ? "day to go" : "days to go"; }
     document.getElementById("g-n").textContent = live.length;
