@@ -63,6 +63,7 @@
 
       <p id="fa-count" class="range" role="status"></p>
       <div id="fa-list" class="fa-grid"></div>
+      <p class="fa-actions"><button class="btn" id="fa-more" type="button" hidden>Show more free agents</button></p>
       <p id="fa-empty" class="updated" hidden>No free agents are listed yet. Be the first: use Add yourself.</p>
       <section id="fa-join" class="fa-join" aria-labelledby="fa-join-h">
         <h3 id="fa-join-h">Add yourself</h3>
@@ -135,10 +136,11 @@
 </footer>
 <style>
   .fa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
-  .fa-card { border: 1px solid var(--line, #2a3a5e); border-radius: 6px; padding: 16px; background: rgba(255,255,255,.04); }
+  .fa-card { border: 1px solid var(--line, #2a3a5e); border-radius: 6px; padding: 16px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; overflow-wrap: anywhere; }
   .fa-card h3 { margin: 0 0 4px; }
   .fa-card p { margin: 4px 0; }
-  .fa-card .linkbtn { margin-top: 10px; }
+  .fa-card .linkbtn { margin-top: auto; align-self: flex-start; }
+  .fa-card p:last-of-type { margin-bottom: 12px; }
   .fa-join { margin: 28px 0; }
 </style>
 <script>
@@ -220,7 +222,7 @@
   }
   function tidyPlace(city, state) {
     var c = String(city || "").trim(), st = String(state || "").trim();
-    st = /^[a-z]{2}([\/, ]+[a-z]{2})*$/i.test(st) ? st.toUpperCase() : tidy(st);
+    st = /^[a-z]{2}([\/, ]+[a-z]{2})*$/i.test(st) ? st.toUpperCase() : (STATE_CODES[st.toLowerCase().replace(/\./g, "")] || tidy(st));
     var m = c.match(/^(.*?),\s*([a-z]{2})$/i);
     if (m) { c = tidy(m[1]); if (m[2].toUpperCase() !== st) c += ", " + m[2].toUpperCase(); else return c + ", " + st; }
     else c = tidy(c);
@@ -228,28 +230,56 @@
     return [c, st].filter(Boolean).join(", ");
   }
 
+  /* Display only. What people typed stays in the database. */
+  var POS = /^(p|c|r|ss|of|if|inf|rf|lf|cf|rc|lc|dh|[123]b)$/i;
+  function tidyName(s) {
+    return tidy(String(s || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").replace(/ ([a-z])(\.?)$/, function (m, l, d) { return " " + l.toUpperCase() + d; }));
+  }
+  function tidyPositions(s) {
+    var t = String(s || "").trim().replace(/\s*,\s*/g, ", ").replace(/[.,]+$/, "").replace(/\b([123])b\b/gi, "$1B");
+    if (t.split(/[\s,\/()]+/).every(function (w) { return !w || POS.test(w); })) return t.toUpperCase();
+    return t.split(/([,\/])/).map(function (p) { var w = p.trim(); return POS.test(w) ? p.replace(w, w.toUpperCase()) : p; }).join("");
+  }
+  // Someone who signed up twice (say 60+ and 65+) gets one card with both divisions.
+  function combine(list) {
+    var seen = {}, out = [];
+    list.forEach(function (a) {
+      var key = (tidyName(a.name) + "|" + a.email).toLowerCase().replace(/[.\s]/g, ""), b = seen[key];
+      if (!b) { b = seen[key] = {}; for (var k in a) b[k] = a[k]; b.divs = [a.div]; out.push(b); return; }
+      if (b.divs.indexOf(a.div) < 0) b.divs.push(a.div);
+      ["city", "state", "positions", "travel", "note"].forEach(function (k) { if (!b[k]) b[k] = a[k]; });
+    });
+    out.forEach(function (b) { b.divs.sort(); });
+    return out;
+  }
+
+  var PAGE = 24, shown = PAGE;
   function render() {
     var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value;
-    var list = AGENTS.filter(function (a) {
+    var list = combine(AGENTS).filter(function (a) {
       if (st && stateCodes(a.state).indexOf(st) < 0) return false;
-      if (dv && a.div !== dv) return false;
+      if (dv && a.divs.indexOf(dv) < 0) return false;
       if (q && (a.name + " " + a.city + " " + a.positions).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
     faLoaded = true; updateEmpty();
     $("fa-count").textContent = AGENTS.length ? list.length + " free agent" + (list.length === 1 ? "" : "s") + " found" : "";
-    $("fa-list").innerHTML = list.map(function (a) {
+    $("fa-more").hidden = list.length <= shown;
+    $("fa-more").textContent = "Show more free agents (" + (list.length - shown) + " more)";
+    $("fa-list").innerHTML = list.slice(0, shown).map(function (a) {
       var sub = encodeURIComponent("Free agent: tournament team?");
-      return '<article class="fa-card"><h3>' + esc(tidy(a.name)) + '</h3>' +
-        '<p><span class="chip">' + esc(a.div) + '</span> ' + esc(tidyPlace(a.city, a.state)) + '</p>' +
-        (a.positions ? '<p><strong>Plays:</strong> ' + esc(a.positions) + '</p>' : '') +
+      return '<article class="fa-card"><h3>' + esc(tidyName(a.name)) + '</h3>' +
+        '<p>' + a.divs.map(function (d) { return '<span class="chip">' + esc(d) + '</span> '; }).join("") + esc(tidyPlace(a.city, a.state)) + '</p>' +
+        (a.positions ? '<p><strong>Plays:</strong> ' + esc(tidyPositions(a.positions)) + '</p>' : '') +
         (a.travel ? '<p><strong>Travel:</strong> ' + esc(a.travel) + '</p>' : '') +
         (a.note ? '<p>' + esc(a.note) + '</p>' : '') +
         '<a class="linkbtn" href="mailto:' + esc(a.email) + '?subject=' + sub + '">Contact</a></article>';
     }).join("");
   }
-  ["fa-state", "fa-div"].forEach(function (id) { $(id).addEventListener("change", render); });
-  $("fa-q").addEventListener("input", render);
+  function refilter() { shown = PAGE; render(); }
+  ["fa-state", "fa-div"].forEach(function (id) { $(id).addEventListener("change", refilter); });
+  $("fa-q").addEventListener("input", refilter);
+  $("fa-more").addEventListener("click", function () { shown += PAGE; render(); });
 
   // Teams looking for players
   var TEAMS = [];
