@@ -88,9 +88,10 @@
 (function () {
   var SITE_EMAIL = "slowpitchroadtrip@yahoo.com";
   // Add a rep ONLY after they email asking to be listed and OK publishing these details.
-  // Fields: name, company, role, region, email, phone, site (optional), added (YYYY-MM-DD).
+  // Fields: name, company, role, region, email, phone, textOnly (optional), site (optional), added (YYYY-MM-DD).
   var REPS = [
-    { name: "Charles Briscoe", company: "But, Thank God Clothing and Apparel", role: "Owner", region: "Worldwide", email: "Charles@briscoetrinity.com", phone: "682-500-1162", added: "2026-11-19" }
+    { name: "Charles Briscoe", company: "But, Thank God Clothing and Apparel", role: "Owner", region: "Worldwide", email: "Charles@briscoetrinity.com", phone: "682-500-1162", added: "2026-11-19" },
+    { name: "Nikki Zurcher", company: "Smash It Sports", role: "National Rep Manager / Lead Rep / Head of Vendor Operations", region: "Nationwide", email: "nikki@smashitsports.com", phone: "724-650-8275", textOnly: true, site: "https://smashitsports.com", added: "2026-12-03" }
   ];
 
   function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
@@ -104,7 +105,7 @@
     c.appendChild(el("p", r.company + (r.role ? ", " + r.role : ""), "range"));
     if (r.region) c.appendChild(el("p", "Territory: " + r.region, "range"));
     if (r.email) c.appendChild(link("Email", "mailto:" + encodeURIComponent(r.email).replace(/%40/g, "@")));
-    if (r.phone) c.appendChild(link("Call " + r.phone, "tel:" + r.phone.replace(/[^0-9+]/g, "")));
+    if (r.phone) c.appendChild(link((r.textOnly ? "Text " : "Call ") + r.phone, (r.textOnly ? "sms:" : "tel:") + r.phone.replace(/[^0-9+]/g, "")));
     if (safeUrl(r.site)) c.appendChild(link("Website", r.site, true));
     list.appendChild(c);
   });
