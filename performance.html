@@ -39,6 +39,24 @@
   .entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; align-items: center; }
   .link-btn { font: inherit; font-weight: 700; background: none; border: 0; color: var(--ball); text-decoration: underline; cursor: pointer; padding: 8px 0; min-height: 44px; }
   .log-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+  .chain { list-style: none; margin: 18px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: link; }
+  .chain li { position: relative; background: var(--night-2); border-radius: 4px; padding: 12px 14px 12px; border-left: 4px solid var(--ball); counter-increment: link; }
+  .chain li strong { display: block; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.25rem; line-height: 1.1; }
+  .chain li span { color: var(--mist); font-size: .9rem; }
+  .chain li:last-child { border-left-color: var(--stitch); }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 10px; }
+  .role { background: var(--night-2); border-top: 4px solid var(--ball); border-radius: 4px; padding: 16px 20px 14px; }
+  .role.engine { border-top-color: var(--stitch); }
+  .role.delivery { border-top-color: #5aa9ff; }
+  .role h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; margin: 0; }
+  .role .job { margin: 2px 0 10px; color: var(--mist); }
+  .role ul { margin: 0; padding-left: 18px; }
+  .role li { margin-bottom: 7px; }
+  .factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 10px; }
+  .factor { background: var(--night-2); border-top: 4px solid var(--ball); border-radius: 4px; padding: 16px 20px 8px; }
+  .factor h4 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; margin: 0 0 8px; }
+  .factor p { margin: 0 0 10px; }
+  .factor .lbl { display: block; color: var(--mist); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
   .film { max-width: 70ch; }
   .film li { margin-bottom: 8px; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
@@ -80,6 +98,8 @@
       <nav class="jump" aria-label="On this page">
         <a href="#log">Swing log</a>
         <a href="#breakdown">Swing breakdown</a>
+        <a href="#power">Where power comes from</a>
+        <a href="#factors">Power factors</a>
         <a href="#film">Film your swing</a>
         <a href="#videos">Videos</a>
         <a href="#training">Weight training</a>
@@ -196,6 +216,188 @@
         </ul>
         <p class="updated">Both studies are small and looked at college-age players, not senior slowpitch. The steps above are general coaching ideas, partly drawing on <a href="https://pinetarpress.com/how-to-hit-a-slow-pitch-softball" target="_blank" rel="noopener noreferrer">Pine Tar Press: How to Hit a Slow Pitch Softball</a>. This is not medical advice. If a movement hurts, stop and talk with your doctor.</p>
         <p><a href="#film">Film your swing</a> to see these steps, then note what felt right in the <a href="#log">swing log</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="power" aria-labelledby="pw-h">
+    <div class="wrap">
+      <h2 id="pw-h">Where swing power comes from</h2>
+      <div class="film">
+        <p>Most of a swing&rsquo;s power comes from the legs and hips, not the arms. The main source is <strong>hip rotation driven by the legs, with the shoulders lagging a split second behind</strong>. The back leg pushes and turns the back hip, the front leg braces so the hips spin instead of slide, and the shoulders wait. That gap between hips and shoulders stretches the obliques, lats and lower-back fascia like a rubber band, and the torso snaps through faster than it could on its own.</p>
+      </div>
+      <h3 class="w-sub">The chain</h3>
+      <ol class="chain">
+        <li><strong>Ground</strong><span>Feet push</span></li>
+        <li><strong>Legs</strong><span>Back drives, front braces</span></li>
+        <li><strong>Hips</strong><span>Rotate first</span></li>
+        <li><strong>Torso</strong><span>Follows the hips</span></li>
+        <li><strong>Arms and hands</strong><span>Stay connected</span></li>
+        <li><strong>Bat</strong><span>The fastest link</span></li>
+      </ol>
+      <p class="updated">Each link reaches its peak speed a split second after the one before it, and each one is faster.</p>
+      <div class="film">
+        <h3 class="w-sub">Why it matters</h3>
+        <ul>
+          <li><strong>Body swing beats arm swing.</strong> If the arms start the swing, the big muscles never get to help, and the hands and wrists end up doing the work. That is a common coaching view, not a study result.</li>
+          <li><strong>The brace matters as much as the turn.</strong> A front leg that stays bent and soft lets the hips slide forward. A front leg that firms up gives them something to spin around. The softball study above found the front-leg calf, glute and hamstring all jump sharply during the swing.</li>
+          <li><strong>Mobility sets the ceiling.</strong> If your hips can&rsquo;t rotate or your upper back can&rsquo;t turn, you can&rsquo;t make the gap between hips and shoulders, however strong you are. Limited hip and upper-back rotation are common as people age (general knowledge, not checked against a study here).</li>
+        </ul>
+      </div>
+      <h3 class="w-sub">Who does what</h3>
+      <p class="updated">Every muscle below works on both sides of the body. Colors show the job.</p>
+      <div class="roles">
+        <div class="role engine">
+          <h3>Engine</h3>
+          <p class="job">Makes the power</p>
+          <ul>
+            <li><strong>Glute max:</strong> drives the hips around; the biggest power muscle</li>
+            <li><strong>Glute med:</strong> steadies the hip as you load and land</li>
+            <li><strong>Hamstrings:</strong> push from the back leg, brace on the front</li>
+            <li><strong>Quads:</strong> the front leg straightens and braces</li>
+            <li><strong>Adductors (inner thigh):</strong> pull the hips around</li>
+            <li><strong>Calves:</strong> push off the ground</li>
+            <li><strong>Shin (tibialis):</strong> sets the front foot</li>
+          </ul>
+        </div>
+        <div class="role transfer">
+          <h3>Transfer</h3>
+          <p class="job">Carries it up</p>
+          <ul>
+            <li><strong>Obliques:</strong> rotate the torso after the hips</li>
+            <li><strong>Abs:</strong> hold posture and link hips to chest</li>
+            <li><strong>Lower back muscles and fascia:</strong> link hips to upper body</li>
+            <li><strong>Lats:</strong> pull the torso and lead arm through</li>
+          </ul>
+        </div>
+        <div class="role delivery">
+          <h3>Delivery</h3>
+          <p class="job">Puts it into the bat</p>
+          <ul>
+            <li><strong>Chest (pecs):</strong> drives the top arm</li>
+            <li><strong>Shoulders (delts):</strong> guide the arms</li>
+            <li><strong>Triceps:</strong> extend the top arm</li>
+            <li><strong>Forearms and wrist:</strong> steer the barrel and hold at impact</li>
+            <li><strong>Upper back and rotator cuff:</strong> slow everything down after contact</li>
+          </ul>
+        </div>
+      </div>
+      <div class="film">
+        <p class="updated">The muscle roles draw on the two small studies above (young players, not seniors); the rest is standard anatomy applied to the swing. This is not medical advice. If a movement hurts, stop and talk with your doctor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="factors" aria-labelledby="fc-h">
+    <div class="wrap">
+      <h2 id="fc-h">Every power factor</h2>
+      <div class="film">
+        <p>Each factor below says why it matters, how to check it on your own, and how to train it. Your phone video does most of the checking (see <a href="#film">Film your swing</a>). Start light, and add the drills you choose to your own routine.</p>
+      </div>
+      <h3 class="w-sub">Body and swing</h3>
+      <div class="factors">
+        <div class="factor">
+          <h4>Ground force</h4>
+          <p><span class="lbl">Why it matters</span>The swing starts with the feet pushing. No push, no hip speed.</p>
+          <p><span class="lbl">How to check it</span>Video: does the back heel come up from a push or a drag? Does the front leg firm up?</p>
+          <p><span class="lbl">How to train it</span>Squats, hip thrusts, split squats, step-to-rotate drills.</p>
+        </div>
+        <div class="factor">
+          <h4>Hip mobility</h4>
+          <p><span class="lbl">Why it matters</span>The front hip has to rotate inward to open fully, and the back hip has to turn through.</p>
+          <p><span class="lbl">How to check it</span>Seated hip rotation test: compare left and right.</p>
+          <p><span class="lbl">How to train it</span>90/90 switches, hip lift-offs, hip flexor stretch.</p>
+        </div>
+        <div class="factor">
+          <h4>Upper-back (thoracic) rotation</h4>
+          <p><span class="lbl">Why it matters</span>Needed to keep the shoulders closed while the hips open, then turn through.</p>
+          <p><span class="lbl">How to check it</span>Seated rotation with a stick across the shoulders. Compare sides.</p>
+          <p><span class="lbl">How to train it</span>Side-lying open books, stick rotations.</p>
+        </div>
+        <div class="factor">
+          <h4>Hip-shoulder separation</h4>
+          <p><span class="lbl">Why it matters</span>The stretch that multiplies hip speed into bat speed.</p>
+          <p><span class="lbl">How to check it</span>Video at front-foot plant: hips starting to open, chest still facing the plate.</p>
+          <p><span class="lbl">How to train it</span>Stick separation drill, step-back drill.</p>
+        </div>
+        <div class="factor">
+          <h4>Sequencing</h4>
+          <p><span class="lbl">Why it matters</span>Hips, then torso, then arms, then bat. Out of order leaks power.</p>
+          <p><span class="lbl">How to check it</span>Video, frame by frame.</p>
+          <p><span class="lbl">How to train it</span>Slow-to-fast drills, one-hand swings with the bottom hand.</p>
+        </div>
+        <div class="factor">
+          <h4>Rotational strength and power</h4>
+          <p><span class="lbl">Why it matters</span>These are the muscles that turn and brace the torso.</p>
+          <p><span class="lbl">How to check it</span>Rotational medicine ball throw distance.</p>
+          <p><span class="lbl">How to train it</span>Pallof press, chops, rotational medicine ball throws.</p>
+        </div>
+        <div class="factor">
+          <h4>Leg and glute strength</h4>
+          <p><span class="lbl">Why it matters</span>The raw force behind the push and the brace.</p>
+          <p><span class="lbl">How to check it</span>Your lifting numbers.</p>
+          <p><span class="lbl">How to train it</span>Squat, hip thrust, single-leg work.</p>
+        </div>
+        <div class="factor">
+          <h4>Bat speed</h4>
+          <p><span class="lbl">Why it matters</span>The pitch is slow, so in slowpitch most of the ball&rsquo;s exit speed comes from your own bat speed.</p>
+          <p><span class="lbl">How to check it</span>With a bat-speed radar, if you have one: the average of 10 swings, same bat, same setup.</p>
+          <p><span class="lbl">How to train it</span>All of the above, plus light-bat speed swings.</p>
+        </div>
+      </div>
+      <h3 class="w-sub">Contact and equipment</h3>
+      <div class="factors">
+        <div class="factor">
+          <h4>Bat choice</h4>
+          <p><span class="lbl">Why it matters</span>Heavier or more end-loaded bats carry more mass to the ball, but swing slower and are harder to control.</p>
+          <p><span class="lbl">How to check it</span>Take 10 swings with each bat, for example an end-loaded bat and a balanced one, then compare distance on the field.</p>
+          <p><span class="lbl">How to train it</span>Choose by results, not by feel.</p>
+        </div>
+        <div class="factor">
+          <h4>Timing on the arc</h4>
+          <p><span class="lbl">Why it matters</span>Being early or late moves contact off the sweet spot and out of the ideal launch window.</p>
+          <p><span class="lbl">How to check it</span>Video: where is the ball when the front foot lands? Where is contact?</p>
+          <p><span class="lbl">How to train it</span>Front toss with a real 6 to 12 foot arc, and live batting practice.</p>
+        </div>
+        <div class="factor">
+          <h4>Contact point</h4>
+          <p><span class="lbl">Why it matters</span>Contact out in front of the plate lets the body finish its turn before impact.</p>
+          <p><span class="lbl">How to check it</span>Video, and where the ball goes.</p>
+          <p><span class="lbl">How to train it</span>Tee set in front of the plate.</p>
+        </div>
+        <div class="factor">
+          <h4>Launch angle and backspin</h4>
+          <p><span class="lbl">Why it matters</span>Distance needs both speed and the right angle. Backspin keeps the ball up.</p>
+          <p><span class="lbl">How to check it</span>Field results and video.</p>
+          <p><span class="lbl">How to train it</span>Bat-path work, and tee work hitting the bottom half of the ball.</p>
+        </div>
+        <div class="factor">
+          <h4>Bat path (attack angle)</h4>
+          <p><span class="lbl">Why it matters</span>Matching the ball&rsquo;s downward line gives you more room for error.</p>
+          <p><span class="lbl">How to check it</span>Side-view video at contact.</p>
+          <p><span class="lbl">How to train it</span>High-tee and arc toss drills, path drills.</p>
+        </div>
+        <div class="factor">
+          <h4>Recovery and age</h4>
+          <p><span class="lbl">Why it matters</span>Power drops with age, but strength and power training still work in older adults (general knowledge). Recovery takes longer.</p>
+          <p><span class="lbl">How to check it</span>How you feel the day after, and your bat speed trend.</p>
+          <p><span class="lbl">How to train it</span>Space out hard days, take a full rest day, sleep.</p>
+        </div>
+        <div class="factor">
+          <h4>Grip and forearm strength</h4>
+          <p><span class="lbl">Why it matters</span>It holds the bat steady at impact. The role is smaller than most people think (a coaching view).</p>
+          <p><span class="lbl">How to check it</span>Pain-free grip only.</p>
+          <p><span class="lbl">How to train it</span>Light work with a neutral wrist. If your wrist or forearm hurts, get it checked before you load it.</p>
+        </div>
+        <div class="factor">
+          <h4>Ball and bat rules</h4>
+          <p><span class="lbl">Why it matters</span>The associations set performance limits for bats and balls.</p>
+          <p><span class="lbl">How to check it</span>Your association&rsquo;s bat rules, for example SSUSA&rsquo;s.</p>
+          <p><span class="lbl">How to train it</span>It isn&rsquo;t trainable. Make sure every bat you test is legal for your association.</p>
+        </div>
+      </div>
+      <div class="film">
+        <p class="updated">These are general coaching ideas and standard training moves, not a prescription, and they are not medical advice. If a movement hurts, stop and talk with your doctor or a physical therapist.</p>
       </div>
     </div>
   </section>
