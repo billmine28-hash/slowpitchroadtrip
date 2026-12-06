@@ -58,6 +58,7 @@
       <form class="filters" id="fa-filters" onsubmit="return false" aria-label="Filter free agents">
         <div class="field"><label for="fa-state">State</label><select id="fa-state"><option value="">All states</option></select></div>
         <div class="field"><label for="fa-div">Division</label><select id="fa-div"><option value="">All divisions</option></select></div>
+        <div class="field"><label for="fa-gen">Men's or women's</label><select id="fa-gen"><option value="">All</option><option value="Men">Men's</option><option value="Women">Women's</option></select></div>
         <div class="field"><label for="fa-q">Search</label><input id="fa-q" type="search" placeholder="Name, city, or position"></div>
       </form>
 
@@ -73,6 +74,7 @@
           <div class="field"><label for="j-city">City</label><input id="j-city" maxlength="60"></div>
           <div class="field"><label for="j-state">State</label><input id="j-state" maxlength="30" required placeholder="PA"></div>
           <div class="field"><label for="j-div">Division</label><select id="j-div" required><option value="">Choose</option><option>40+</option><option>50+</option><option>55+</option><option>60+</option><option>65+</option><option>70+</option><option>75+</option><option>80+</option></select></div>
+          <div class="field"><label for="j-gen">Men's or women's (optional)</label><select id="j-gen"><option value="">Choose</option><option value="Men">Men's</option><option value="Women">Women's</option></select></div>
           <div class="field"><label for="j-pos">Positions</label><input id="j-pos" maxlength="60" placeholder="OF, 1B"></div>
           <div class="field"><label for="j-travel">Travel / tournaments</label><input id="j-travel" maxlength="120"></div>
           <div class="field"><label for="j-note">Note</label><input id="j-note" maxlength="200"></div>
@@ -88,6 +90,7 @@
       <form class="filters" id="tm-filters" onsubmit="return false" aria-label="Filter teams">
         <div class="field"><label for="tm-state">State</label><select id="tm-state"><option value="">All states</option></select></div>
         <div class="field"><label for="tm-div">Division</label><select id="tm-div"><option value="">All divisions</option></select></div>
+        <div class="field"><label for="tm-gen">Men's or women's</label><select id="tm-gen"><option value="">All</option><option value="Men">Men's</option><option value="Women">Women's</option></select></div>
         <div class="field"><label for="tm-q">Search</label><input id="tm-q" type="search" placeholder="Team, city, or position"></div>
       </form>
       <p id="tm-count" class="range" role="status"></p>
@@ -101,6 +104,7 @@
           <div class="field"><label for="t-city">City</label><input id="t-city" maxlength="60"></div>
           <div class="field"><label for="t-state">State</label><input id="t-state" maxlength="30" required placeholder="PA"></div>
           <div class="field"><label for="t-div">Division</label><select id="t-div" required><option value="">Choose</option><option>40+</option><option>50+</option><option>55+</option><option>60+</option><option>65+</option><option>70+</option><option>75+</option><option>80+</option><option>Other</option></select></div>
+          <div class="field"><label for="t-gen">Men's or women's (optional)</label><select id="t-gen"><option value="">Choose</option><option value="Men">Men's</option><option value="Women">Women's</option></select></div>
           <div class="field"><label for="t-pos">Positions needed</label><input id="t-pos" maxlength="80" placeholder="Pitcher, OF"></div>
           <div class="field"><label for="t-tour">Tournaments</label><input id="t-tour" maxlength="160" placeholder="Which events you are playing"></div>
           <div class="field"><label for="t-note">Note</label><input id="t-note" maxlength="200"></div>
@@ -176,10 +180,10 @@
 
   function load() {
     if (!LIVE) { render(); return; }
-    fetch(SUPABASE_URL + "/rest/v1/free_agents?select=name,city,state,division,positions,travel,note,email,created_at&order=created_at.desc", { headers: hdr() })
+    fetch(SUPABASE_URL + "/rest/v1/free_agents?select=name,city,state,division,gender,positions,travel,note,email,created_at&order=created_at.desc", { headers: hdr() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
-        AGENTS = rows.map(function (r) { return { name: r.name, city: r.city, state: r.state, div: r.division, positions: r.positions, travel: r.travel, note: r.note, email: r.email }; });
+        AGENTS = rows.map(function (r) { return { name: r.name, city: r.city, state: r.state, div: r.division, gender: r.gender, positions: r.positions, travel: r.travel, note: r.note, email: r.email }; });
         fillFilters(); render();
       })
       .catch(function () { $("fa-count").textContent = "The list could not be loaded right now. Please try again later."; });
@@ -189,7 +193,7 @@
     var msg = $("j-msg");
     if ($("j-site").value) return; // spam trap
     var f = $("fa-form"); if (!f.checkValidity()) { f.reportValidity(); return; }
-    var row = { name: $("j-name").value.trim(), city: $("j-city").value.trim() || null, state: $("j-state").value.trim(), division: $("j-div").value, positions: $("j-pos").value.trim() || null, travel: $("j-travel").value.trim() || null, note: $("j-note").value.trim() || null, email: $("j-email").value.trim() };
+    var row = { name: $("j-name").value.trim(), city: $("j-city").value.trim() || null, state: $("j-state").value.trim(), division: $("j-div").value, gender: $("j-gen").value || null, positions: $("j-pos").value.trim() || null, travel: $("j-travel").value.trim() || null, note: $("j-note").value.trim() || null, email: $("j-email").value.trim() };
     if (!LIVE) {
       var body = Object.keys(row).map(function (k) { return k + ": " + (row[k] || ""); }).join("\n");
       location.href = "mailto:" + SITE_EMAIL + "?subject=" + encodeURIComponent("Add me to the Free Agent List") + "&body=" + encodeURIComponent(body);
@@ -247,7 +251,7 @@
       var key = (tidyName(a.name) + "|" + a.email).toLowerCase().replace(/[.\s]/g, ""), b = seen[key];
       if (!b) { b = seen[key] = {}; for (var k in a) b[k] = a[k]; b.divs = [a.div]; out.push(b); return; }
       if (b.divs.indexOf(a.div) < 0) b.divs.push(a.div);
-      ["city", "state", "positions", "travel", "note"].forEach(function (k) { if (!b[k]) b[k] = a[k]; });
+      ["city", "state", "gender", "positions", "travel", "note"].forEach(function (k) { if (!b[k]) b[k] = a[k]; });
     });
     out.forEach(function (b) { b.divs.sort(); });
     return out;
@@ -255,8 +259,9 @@
 
   var PAGE = 24, shown = PAGE;
   function render() {
-    var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value;
+    var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value, gn = $("fa-gen").value;
     var list = combine(AGENTS).filter(function (a) {
+      if (gn && a.gender !== gn) return false;
       if (st && stateCodes(a.state).indexOf(st) < 0) return false;
       if (dv && a.divs.indexOf(dv) < 0) return false;
       if (q && (a.name + " " + a.city + " " + a.positions).toLowerCase().indexOf(q) < 0) return false;
@@ -269,7 +274,7 @@
     $("fa-list").innerHTML = list.slice(0, shown).map(function (a) {
       var sub = encodeURIComponent("Free agent: tournament team?");
       return '<article class="fa-card"><h3>' + esc(tidyName(a.name)) + '</h3>' +
-        '<p>' + a.divs.map(function (d) { return '<span class="chip">' + esc(d) + '</span> '; }).join("") + esc(tidyPlace(a.city, a.state)) + '</p>' +
+        '<p>' + a.divs.map(function (d) { return '<span class="chip">' + esc(d) + '</span> '; }).join("") + (a.gender ? '<span class="chip">' + (a.gender === "Women" ? "Women's" : "Men's") + '</span> ' : '') + esc(tidyPlace(a.city, a.state)) + '</p>' +
         (a.positions ? '<p><strong>Plays:</strong> ' + esc(tidyPositions(a.positions)) + '</p>' : '') +
         (a.travel ? '<p><strong>Travel:</strong> ' + esc(a.travel) + '</p>' : '') +
         (a.note ? '<p>' + esc(a.note) + '</p>' : '') +
@@ -277,7 +282,7 @@
     }).join("");
   }
   function refilter() { shown = PAGE; render(); }
-  ["fa-state", "fa-div"].forEach(function (id) { $(id).addEventListener("change", refilter); });
+  ["fa-state", "fa-div", "fa-gen"].forEach(function (id) { $(id).addEventListener("change", refilter); });
   $("fa-q").addEventListener("input", refilter);
   $("fa-more").addEventListener("click", function () { shown += PAGE; render(); });
 
@@ -285,7 +290,7 @@
   var TEAMS = [];
   function loadTeams() {
     if (!LIVE) { renderTeams(); return; }
-    fetch(SUPABASE_URL + "/rest/v1/teams_looking?select=team,city,state,division,positions_needed,tournaments,note,email,created_at&order=created_at.desc", { headers: hdr() })
+    fetch(SUPABASE_URL + "/rest/v1/teams_looking?select=team,city,state,division,gender,positions_needed,tournaments,note,email,created_at&order=created_at.desc", { headers: hdr() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         TEAMS = rows;
@@ -297,8 +302,9 @@
       .catch(function () { $("tm-count").textContent = "The list could not be loaded right now. Please try again later."; });
   }
   function renderTeams() {
-    var q = $("tm-q").value.toLowerCase(), st = $("tm-state").value, dv = $("tm-div").value;
+    var q = $("tm-q").value.toLowerCase(), st = $("tm-state").value, dv = $("tm-div").value, gn = $("tm-gen").value;
     var list = TEAMS.filter(function (t) {
+      if (gn && t.gender !== gn) return false;
       if (st && stateCodes(t.state).indexOf(st) < 0) return false;
       if (dv && t.division !== dv) return false;
       if (q && ((t.team || "") + " " + (t.city || "") + " " + (t.positions_needed || "")).toLowerCase().indexOf(q) < 0) return false;
@@ -309,20 +315,20 @@
     $("tm-grid").innerHTML = list.map(function (t) {
       var sub = encodeURIComponent("Interested in playing for " + t.team);
       return '<article class="fa-card"><h3>' + esc(t.team) + '</h3>' +
-        '<p><span class="chip">' + esc(t.division) + '</span> ' + esc((t.city ? t.city + ", " : "") + t.state) + '</p>' +
+        '<p><span class="chip">' + esc(t.division) + '</span> ' + (t.gender ? '<span class="chip">' + (t.gender === "Women" ? "Women's" : "Men's") + '</span> ' : '') + esc((t.city ? t.city + ", " : "") + t.state) + '</p>' +
         (t.positions_needed ? '<p><strong>Needs:</strong> ' + esc(t.positions_needed) + '</p>' : '') +
         (t.tournaments ? '<p><strong>Playing:</strong> ' + esc(t.tournaments) + '</p>' : '') +
         (t.note ? '<p>' + esc(t.note) + '</p>' : '') +
         '<a class="linkbtn" href="mailto:' + esc(t.email) + '?subject=' + sub + '">Contact</a></article>';
     }).join("");
   }
-  ["tm-state", "tm-div"].forEach(function (id) { $(id).addEventListener("change", renderTeams); });
+  ["tm-state", "tm-div", "tm-gen"].forEach(function (id) { $(id).addEventListener("change", renderTeams); });
   $("tm-q").addEventListener("input", renderTeams);
   $("tm-form").addEventListener("submit", function () {
     var msg = $("t-msg");
     if ($("t-site").value) return;
     var f = $("tm-form"); if (!f.checkValidity()) { f.reportValidity(); return; }
-    var row = { team: $("t-team").value.trim(), city: $("t-city").value.trim() || null, state: $("t-state").value.trim(), division: $("t-div").value, positions_needed: $("t-pos").value.trim() || null, tournaments: $("t-tour").value.trim() || null, note: $("t-note").value.trim() || null, email: $("t-email").value.trim() };
+    var row = { team: $("t-team").value.trim(), city: $("t-city").value.trim() || null, state: $("t-state").value.trim(), division: $("t-div").value, gender: $("t-gen").value || null, positions_needed: $("t-pos").value.trim() || null, tournaments: $("t-tour").value.trim() || null, note: $("t-note").value.trim() || null, email: $("t-email").value.trim() };
     if (!LIVE) {
       var body = Object.keys(row).map(function (k) { return k + ": " + (row[k] || ""); }).join("\n");
       location.href = "mailto:" + SITE_EMAIL + "?subject=" + encodeURIComponent("Post my team needing players") + "&body=" + encodeURIComponent(body);
