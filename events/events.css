@@ -28,4 +28,9 @@
 .ev-signup .signup input{min-height:42px;flex:1 1 200px}
 .ev-signup .signup .btn{min-height:42px;padding-top:6px;padding-bottom:6px}
 .ev-signup .signup-msg{margin:6px 0 0;min-height:0}
+.bats-strip{margin:34px 0 8px}
+.bats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 14px}
+.bat-card{background:var(--night-2);border-top:4px solid var(--ball);border-radius:4px;padding:16px 18px}
+.bat-card h3{margin:0 0 6px;font-size:1.05rem}.bat-card p{margin:0 0 12px}
+.bat-card strong{color:var(--ball);letter-spacing:.03em}
 @media (max-width:520px){.ev-card dl{grid-template-columns:1fr;gap:2px}.ev-card dd{margin-bottom:10px}.ev-cta .btn{flex:1 1 100%;text-align:center}}
