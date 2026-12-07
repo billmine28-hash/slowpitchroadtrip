@@ -18,6 +18,15 @@
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="style.css?v=12">
+<style>
+.buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.buy-row .code{color:var(--mist);font-size:.92rem}.buy-row .code strong{color:var(--ball);letter-spacing:.03em}
+.bats-strip{margin:34px 0 8px}
+.bats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 14px}
+.bat-card{background:var(--night-2);border-top:4px solid var(--ball);border-radius:4px;padding:16px 18px}
+.bat-card h3{margin:0 0 6px;font-size:1.05rem}.bat-card p{margin:0 0 12px}
+.bat-card strong{color:var(--ball);letter-spacing:.03em}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -66,6 +75,17 @@
       <div id="fa-list" class="fa-grid"></div>
       <p class="fa-actions"><button class="btn" id="fa-more" type="button" hidden>Show more free agents</button></p>
       <p id="fa-empty" class="updated" hidden>No free agents are listed yet. Be the first: use Add yourself.</p>
+      <section class="bats-strip" aria-labelledby="bs-h">
+        <h2 id="bs-h">Bats players are swinging</h2>
+        <p>Watch real player reviews, then use our codes when you buy.</p>
+        <div class="bats-row">
+          <div class="bat-card"><h3>Mastery Sports</h3><p>Dudley Team Mastery bats and gear. Use code <strong>BMW#28</strong>.</p><a class="btn" href="https://www.masterysports.com/" target="_blank" rel="sponsored noopener noreferrer">Shop Mastery</a></div>
+          <div class="bat-card"><h3>Anarchy Bats</h3><p>Use code <strong>ABCMINEWEASER</strong> for 10% off.</p><a class="btn" href="https://anarchybats.com?bg_ref=fi0YpyYpfk" target="_blank" rel="sponsored noopener noreferrer">Shop Anarchy</a></div>
+        </div>
+        <p><a class="linkbtn" href="reviews.html">Read the bat reviews</a></p>
+        <p class="disclosure">Paid links and codes: Slowpitch Road Trip may earn a commission if you buy through them, at no extra cost to you.</p>
+      </section>
+
       <section id="fa-join" class="fa-join" aria-labelledby="fa-join-h">
         <h3 id="fa-join-h">Add yourself</h3>
         <p>New entries are reviewed before they appear. Your first name and last initial, city and state, division, positions, travel note, and email will be shown publicly.</p>
