@@ -98,7 +98,7 @@
             <select id="sp-div"><option>40+</option><option>50+</option><option>55+</option><option>60+</option><option>65+</option><option>70+</option><option>75+</option><option>80+</option><option>85+</option><option>More than one</option></select></div>
           <div><label for="sp-players">Players on the roster</label><input id="sp-players" type="number" min="1" max="40" inputmode="numeric" placeholder="e.g. 14" required></div>
         </div>
-        <fieldset class="field"><legend>What would help your team most? (check all)</legend>
+        <fieldset class="field"><legend>What would help your team most? (check at least one)</legend>
           <div class="checks">
             <label><input type="checkbox" name="need" value="Uniforms"> Uniforms</label>
             <label><input type="checkbox" name="need" value="Tournament entry fees"> Tournament entry fees</label>
@@ -172,6 +172,7 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail($("sp-email"), "That email doesn't look right.");
     var players = parseInt($("sp-players").value, 10);
     if (!(players >= 1 && players <= 40)) return fail($("sp-players"), "Please enter how many players are on the roster (1 to 40).");
+    if (!checked("need").length) return fail(document.querySelector('input[name="need"]'), "Please check at least one thing your team needs.");
     if (!$("sp-agree").checked) return fail($("sp-agree"), "Please check the box to agree to the admin fee and disclaimer.");
     var orgs = checked("org"); var other = $("sp-org-other").value.trim(); if (other) orgs.push(other);
     var row = {
