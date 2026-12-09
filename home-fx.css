@@ -1,0 +1,28 @@
+/* Home page animations: text coming in, photo zoom, gold lines, sliding cards. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-home .wrap > * { animation: tx-in .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-home .wrap > :nth-child(1) { animation-delay: .15s; }
+  .hero-home .wrap > :nth-child(2) { animation-delay: .40s; }
+  .hero-home .wrap > :nth-child(3) { animation-delay: .70s; }
+  .hero-home .wrap > :nth-child(4) { animation-delay: 1.0s; }
+  .hero-home .wrap > :nth-child(5) { animation-delay: 1.2s; }
+  .hero-home .wrap > :nth-child(6) { animation-delay: 1.35s; }
+  .tx-rise { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .tx-rise.tx-on { opacity: 1; transform: none; }
+  .tx-w { opacity: .18; transition: opacity .25s linear; }
+  .tx-w.tx-on { opacity: 1; }
+}
+@keyframes tx-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero.hero-home { overflow: hidden; isolation: isolate; background-image: none; }
+.fx-photo { position: absolute; inset: 0; z-index: -2; background: url("images/hero-field.jpg") center 35% / cover no-repeat; }
+.hero.hero-home::before { z-index: -1; pointer-events: none; }
+main section h2::after { content: ""; display: block; width: 0; height: 5px; margin-top: 8px; background: var(--ball); border-radius: 3px; transition: width .9s ease .35s; }
+main section h2.tx-on::after { width: 110px; }
+.fx-card { transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) { .fx-card:hover { transform: translateY(-7px); box-shadow: 0 14px 28px rgba(0,0,0,.45); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-photo { animation: fx-zoom 18s ease-in-out infinite alternate; }
+  .fx-card.fx-wait { opacity: 0; transform: translateY(46px); }
+  .fx-card.fx-go { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+}
+@keyframes fx-zoom { from { transform: scale(1); } to { transform: scale(1.14); } }
