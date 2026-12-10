@@ -696,3 +696,6 @@
 /* Big headings: Impact has no bold, and faking it smears the letters together */
 h2, .display, .tile h3, .count, .cal .d, .empty strong, .deal-name, .deal-body h3, .link-group h3, .w-sub, .subpage h1 { font-weight: 400; }
 h2, .display, .tile h3, .count, .empty strong, .deal-name, .deal-body h3, .link-group h3, .w-sub, .subpage h1, .t-head h1 { letter-spacing: .035em; word-spacing: .08em; line-height: 1.15; }
+
+/* Photos is out of the menu until there are more pictures. Delete this rule to bring it back. */
+.nav a[href$="photos.html"] { display: none; }
