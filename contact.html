@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Slowpitch Road Trip</title>
+<meta name="description" content="Contact Slowpitch Road Trip. Send a question, a tournament to add or fix, a free agent question or a sponsorship idea. No email app needed.">
+<link rel="canonical" href="https://slowpitchroadtrip.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slowpitch Road Trip">
+<meta property="og:title" content="Contact Us | Slowpitch Road Trip">
+<meta property="og:description" content="Contact Slowpitch Road Trip. Send a question, a tournament to add or fix, a free agent question or a sponsorship idea. No email app needed.">
+<meta property="og:url" content="https://slowpitchroadtrip.com/contact.html">
+<meta property="og:image" content="https://slowpitchroadtrip.com/images/og-image-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<a class="promo" href="index.html#e-h"><strong>New senior tournaments by email</strong>, about once a month. Free, with a bonus Season Tracker. <span>Sign up &rarr;</span></a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Slowpitch Road Trip home"><img src="images/logo-small.png" alt="Slowpitch Road Trip logo" width="120" height="80"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="tournaments.html">Tournaments</a>
+      <a href="results.html">Results</a>
+      <a href="freeagents.html">Free agents</a>
+      <a href="reviews.html">Bat reviews</a>
+      <a href="performance.html" class="stack">Performance<br>Center</a>
+      <a href="ratings.html">Ratings</a>
+      <a href="photos.html">Photos</a>
+      <a href="links.html">Links</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="subpage">
+  <section aria-labelledby="ct-h">
+    <div class="wrap">
+      <div class="t-head">
+        <div>
+          <h1 id="ct-h">Contact us</h1>
+          <p>Have a question, a tournament we should list, or an idea for working together? Write it here. It comes straight to us, and you don't need an email app.</p>
+        </div>
+      </div>
+
+      <form class="fb-form" id="ct-form" onsubmit="return false" aria-label="Contact Slowpitch Road Trip">
+        <div class="field"><label for="ct-type">What is this about?</label>
+          <select id="ct-type">
+            <option>General question</option>
+            <option>Add or fix a tournament</option>
+            <option>Free agent list</option>
+            <option>Sponsorship or partnership</option>
+            <option>Something on the site is broken</option>
+            <option>Other</option>
+          </select></div>
+        <div class="field"><label for="ct-name">Your name</label>
+          <input id="ct-name" maxlength="60" autocomplete="name"></div>
+        <div class="field"><label for="ct-email">Your email (so we can reply)</label>
+          <input id="ct-email" type="email" maxlength="120" autocomplete="email" placeholder="Never shown on the site"></div>
+        <div class="field"><label for="ct-msg">Your message</label>
+          <textarea id="ct-msg" rows="6" maxlength="2000" placeholder="For a tournament, include its name, dates and a link if you have one."></textarea></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty <input id="ct-site" tabindex="-1" autocomplete="off"></label></div>
+        <button type="button" class="btn" id="ct-send">Send message</button>
+        <p class="updated" id="ct-note" aria-live="polite"></p>
+      </form>
+
+      <p class="updated">Only we see what you send. Your name and email are never shown on the site, and we use your email only to reply to you. More in our <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Independent directory of listed events. Not an official association schedule. Confirm details with the organizer before booking.</p>
+    <p>Slowpitch Road Trip is not affiliated with any tournament organization named on this site. Names are used only to identify the organizer.</p>
+    <p><a href="reps.html">Equipment reps and industry contacts</a></p>
+    <p><a href="feedback.html">Send feedback</a></p>
+    <p><a href="https://ko-fi.com/slowpitchroadtrip" target="_blank" rel="noopener noreferrer">Help keep the page running</a></p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms of use</a> &middot; <a href="accessibility.html">Accessibility</a></p>
+    <p><a href="contact.html">Contact us</a></p>
+  </div>
+</footer>
+<style>
+  .fb-form { max-width: 640px; margin: 8px 0 24px; }
+  .fb-form .field { margin-bottom: 16px; }
+  .fb-form label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--ball, #f5b01c); }
+  .fb-form select, .fb-form input, .fb-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 4px; border: 1px solid #c9d2e3; background: #fff; color: #0a1a33; }
+  .fb-form textarea { resize: vertical; min-height: 140px; }
+</style>
+<script>
+(function () {
+  var SITE_EMAIL = "slowpitchroadtrip@yahoo.com";
+  var SUPABASE_URL = "https://dvbgmbyxvmocohmikvga.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_S_mAA_hBwyo2vvh2pJPC5A_fRPg7whu";
+  // Formspree form id (the part after formspree.io/f/). Messages are emailed to the Slowpitch inbox once this is set.
+  // Every message is also saved in the Supabase feedback table, so nothing is lost if Formspree is down or over its limit.
+  var FORMSPREE_FORM = "";
+
+  var btn = document.getElementById("ct-send");
+  function el(id) { return document.getElementById(id); }
+
+  btn.addEventListener("click", function () {
+    var note = el("ct-note");
+    if (el("ct-site").value) return; // spam trap
+    var topic = el("ct-type").value;
+    var name = el("ct-name").value.trim();
+    var email = el("ct-email").value.trim();
+    var msg = el("ct-msg").value.trim();
+    if (!email) { note.textContent = "Please add your email so we can reply."; el("ct-email").focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = "That email doesn't look right. Please check it."; el("ct-email").focus(); return; }
+    if (!msg) { note.textContent = "Please write a message first."; el("ct-msg").focus(); return; }
+
+    btn.disabled = true;
+    note.textContent = "Sending...";
+
+    var sends = [];
+    sends.push(fetch(SUPABASE_URL + "/rest/v1/feedback", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ topic: "Contact: " + topic, message: msg, name: name || null, email: email })
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); }));
+    if (FORMSPREE_FORM) {
+      sends.push(fetch("https://formspree.io/f/" + FORMSPREE_FORM, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "Slowpitch Road Trip contact: " + topic, topic: topic, name: name, email: email, message: msg })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); }));
+    }
+
+    // Success if at least one of the two got it.
+    var left = sends.length, done = false;
+    sends.forEach(function (p) {
+      p.then(function () {
+        if (done) return;
+        done = true;
+        el("ct-msg").value = "";
+        note.textContent = "Thanks! Your message was sent. We'll reply to " + email + ".";
+        btn.disabled = false;
+      }, function () {
+        left -= 1;
+        if (left === 0 && !done) {
+          note.innerHTML = "Sorry, that did not go through. Please try again, or email us at <a href=\"mailto:" + SITE_EMAIL + "\">" + SITE_EMAIL + "</a>.";
+          btn.disabled = false;
+        }
+      });
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://slowpitchroadtrip.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
