@@ -68,7 +68,9 @@
         <div class="field"><label for="fa-state">State</label><select id="fa-state"><option value="">All states</option></select></div>
         <div class="field"><label for="fa-div">Division</label><select id="fa-div"><option value="">All divisions</option></select></div>
         <div class="field"><label for="fa-gen">Men's or women's</label><select id="fa-gen"><option value="">All</option><option value="Men">Men's</option><option value="Women">Women's</option></select></div>
+        <div class="field"><label for="fa-pos">Position</label><select id="fa-pos"><option value="">Any position</option><option value="P">Pitcher</option><option value="C">Catcher</option><option value="IF">Infield</option><option value="OF">Outfield</option></select></div>
         <div class="field"><label for="fa-q">Search</label><input id="fa-q" type="search" placeholder="Name, city, or position"></div>
+        <div class="field"><label for="fa-sort">Sort by</label><select id="fa-sort"><option value="new">Newest first</option><option value="name">Name, A to Z</option><option value="state">State, A to Z</option><option value="div-up">Division, 40+ first</option><option value="div-down">Division, oldest first</option></select></div>
       </form>
 
       <p id="fa-count" class="range" role="status"></p>
@@ -170,6 +172,7 @@
   </div>
 </footer>
 <style>
+  @media (max-width: 640px) { #fa-filters { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; } #fa-filters .field:nth-child(n+5) { grid-column: 1 / -1; } }
   .fa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
   .fa-card { border: 1px solid var(--line, #2a3a5e); border-radius: 6px; padding: 16px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; overflow-wrap: anywhere; }
   .fa-card h3 { margin: 0 0 4px; }
@@ -288,16 +291,38 @@
     return out;
   }
 
+    // Position filter and sort. Positions are typed freely, so match common spellings.
+  function hasPos(text, group) {
+    var t = " " + String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+    var re = { P: / (p|pitch|pitcher) /, C: / (c|catch|catcher) /, IF: / (1b|2b|3b|ss|if|inf|infield|first|second|third|short|shortstop|rc|lc) /, OF: / (of|lf|cf|rf|outfield|left|center|right) / }[group];
+    return re ? re.test(t) : true;
+  }
+  function minDiv(a) { return Math.min.apply(null, a.divs.map(function (d) { return parseInt(d, 10) || 99; })); }
+  function maxDiv(a) { return Math.max.apply(null, a.divs.map(function (d) { return parseInt(d, 10) || 0; })); }
+  function sortAgents(list, how) {
+    var nm = function (a) { return tidyName(a.name).toLowerCase().replace(/^[^a-z0-9]+/, ""); };
+    var stc = function (a) { return (stateCodes(a.state)[0] || "ZZ"); };
+    var cmp = { name: function (x, y) { return nm(x) < nm(y) ? -1 : nm(x) > nm(y) ? 1 : 0; },
+      state: function (x, y) { return stc(x) < stc(y) ? -1 : stc(x) > stc(y) ? 1 : (x.city || "").toLowerCase() < (y.city || "").toLowerCase() ? -1 : (x.city || "").toLowerCase() > (y.city || "").toLowerCase() ? 1 : 0; },
+      "div-up": function (x, y) { return minDiv(x) - minDiv(y); },
+      "div-down": function (x, y) { return maxDiv(y) - maxDiv(x); } }[how];
+    if (!cmp) return list;
+    list.forEach(function (a, i) { a._i = i; });
+    return list.slice().sort(function (x, y) { return cmp(x, y) || x._i - y._i; });
+  }
+
   var PAGE = 24, shown = PAGE;
   function render() {
-    var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value, gn = $("fa-gen").value;
+    var q = $("fa-q").value.toLowerCase(), st = $("fa-state").value, dv = $("fa-div").value, gn = $("fa-gen").value, ps = $("fa-pos").value;
     var list = combine(AGENTS).filter(function (a) {
       if (gn && a.gender !== gn) return false;
       if (st && stateCodes(a.state).indexOf(st) < 0) return false;
       if (dv && a.divs.indexOf(dv) < 0) return false;
       if (q && (a.name + " " + a.city + " " + a.positions).toLowerCase().indexOf(q) < 0) return false;
+      if (ps && !hasPos(a.positions, ps)) return false;
       return true;
     });
+    list = sortAgents(list, $("fa-sort").value);
     faLoaded = true; updateEmpty();
     $("fa-count").textContent = AGENTS.length ? list.length + " free agent" + (list.length === 1 ? "" : "s") + " found" : "";
     $("fa-more").hidden = list.length <= shown; $("fa-more").style.display = list.length <= shown ? "none" : "";
@@ -313,7 +338,7 @@
     }).join("");
   }
   function refilter() { shown = PAGE; render(); }
-  ["fa-state", "fa-div", "fa-gen"].forEach(function (id) { $(id).addEventListener("change", refilter); });
+  ["fa-state", "fa-div", "fa-gen", "fa-pos", "fa-sort"].forEach(function (id) { $(id).addEventListener("change", refilter); });
   $("fa-q").addEventListener("input", refilter);
   $("fa-more").addEventListener("click", function () { shown += PAGE; render(); });
 
