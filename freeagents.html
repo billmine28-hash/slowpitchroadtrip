@@ -300,7 +300,7 @@
     });
     faLoaded = true; updateEmpty();
     $("fa-count").textContent = AGENTS.length ? list.length + " free agent" + (list.length === 1 ? "" : "s") + " found" : "";
-    $("fa-more").hidden = list.length <= shown;
+    $("fa-more").hidden = list.length <= shown; $("fa-more").style.display = list.length <= shown ? "none" : "";
     $("fa-more").textContent = "Show more free agents (" + (list.length - shown) + " more)";
     $("fa-list").innerHTML = list.slice(0, shown).map(function (a) {
       var sub = encodeURIComponent("Free agent: tournament team?");
@@ -309,7 +309,7 @@
         (a.positions ? '<p><strong>Plays:</strong> ' + esc(tidyPositions(a.positions)) + '</p>' : '') +
         (a.travel ? '<p><strong>Travel:</strong> ' + esc(a.travel) + '</p>' : '') +
         (a.note ? '<p>' + esc(a.note) + '</p>' : '') +
-        '<a class="linkbtn" href="mailto:' + esc(a.email) + '?subject=' + sub + '">Contact</a></article>';
+        '<a class="linkbtn" href="mailto:' + esc(a.email) + '?subject=' + sub + '">Contact</a> <button type="button" class="linkbtn sharebtn" style="display:table;margin:8px 0 0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer" data-kind="player" data-name="' + esc(tidyName(a.name)) + '">Share</button></article>';
     }).join("");
   }
   function refilter() { shown = PAGE; render(); }
@@ -350,7 +350,7 @@
         (t.positions_needed ? '<p><strong>Needs:</strong> ' + esc(t.positions_needed) + '</p>' : '') +
         (t.tournaments ? '<p><strong>Playing:</strong> ' + esc(t.tournaments) + '</p>' : '') +
         (t.note ? '<p>' + esc(t.note) + '</p>' : '') +
-        '<a class="linkbtn" href="mailto:' + esc(t.email) + '?subject=' + sub + '">Contact</a></article>';
+        '<a class="linkbtn" href="mailto:' + esc(t.email) + '?subject=' + sub + '">Contact</a> <button type="button" class="linkbtn sharebtn" style="display:table;margin:8px 0 0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer" data-kind="team" data-name="' + esc(t.team) + '">Share</button></article>';
     }).join("");
   }
   ["tm-state", "tm-div", "tm-gen"].forEach(function (id) { $(id).addEventListener("change", renderTeams); });
@@ -371,6 +371,27 @@
       .catch(function () { msg.textContent = "Sorry, that did not go through. Please check the fields and try again, or email " + SITE_EMAIL + "."; })
       .then(function () { $("t-send").disabled = false; });
   });
+  // Share one listing: the link opens this page with that name already searched
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".sharebtn") : null;
+    if (!b) return;
+    var kind = b.getAttribute("data-kind"), name = b.getAttribute("data-name");
+    var url = "https://slowpitchroadtrip.com/freeagents.html?" + kind + "=" + encodeURIComponent(name);
+    var text = (kind === "team" ? "Senior softball team looking for players: " : "Senior softball free agent: ") + name;
+    if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
+    var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Share"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
+    else prompt("Copy this link:", url);
+  });
+  var shared = new URLSearchParams(location.search);
+  if (shared.get("player")) $("fa-q").value = shared.get("player");
+  if (shared.get("team")) $("tm-q").value = shared.get("team");
+  if (shared.get("player") || shared.get("team")) {
+    var jump = $(shared.get("team") ? "tm-grid" : "fa-list"), tries = 0;
+    var wait = setInterval(function () {
+      if (jump.children.length || ++tries > 40) { clearInterval(wait); if (jump.children.length) jump.scrollIntoView({ block: "center" }); }
+    }, 250);
+  }
   loadTeams();
   load();
 })();
