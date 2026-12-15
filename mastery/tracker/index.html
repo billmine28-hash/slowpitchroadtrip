@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Bat Speed Tracker – Mastery Sports</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bat Speed">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<script src="chart.umd.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0d0f14;
+    color: #e8e0d0;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+    border-bottom: 2px solid #c8a84b;
+    padding: 18px 20px;
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c8a84b;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+  }
+  .stat-box { text-align: center; }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #666;
+    text-transform: uppercase;
+  }
+  .stat-val {
+    font-size: 24px;
+    font-weight: bold;
+    color: #c8a84b;
+    font-family: monospace;
+    line-height: 1.2;
+  }
+  .stat-val.empty { color: #333; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: #111318;
+    border-bottom: 1px solid #2a2f3e;
+    overflow-x: auto;
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #555;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    font-family: Georgia, serif;
+    white-space: nowrap;
+    transition: all 0.2s;
+    min-width: 90px;
+  }
+  .tab.active {
+    background: #1a1f2e;
+    border-bottom-color: #c8a84b;
+    color: #c8a84b;
+    font-weight: bold;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* BAT TYPE SELECTOR */
+  .bat-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .bat-btn {
+    flex: 1;
+    padding: 14px 8px;
+    background: #1a1f2e;
+    border: 2px solid #2a2f3e;
+    border-radius: 8px;
+    color: #444;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    font-family: Georgia, serif;
+    transition: all 0.2s;
+  }
+  .bat-btn.active-game {
+    background: #1e3a5f;
+    border-color: #4a90d9;
+    color: #fff;
+  }
+  .bat-btn.active-wiffle {
+    background: #2a1f0e;
+    border-color: #c8a84b;
+    color: #fff;
+  }
+
+  /* SWING GRID */
+  .swing-card {
+    background: #1a1f2e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #2a2f3e;
+  }
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .swing-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .swing-cell { text-align: center; }
+  .swing-num {
+    font-size: 9px;
+    color: #444;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .swing-input {
+    width: 100%;
+    padding: 12px 2px;
+    background: #111318;
+    border: 1px solid #2a2f3e;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    font-family: monospace;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s;
+  }
+  .swing-input:focus { border-color: #c8a84b; }
+  .swing-input.filled { border-color: #c8a84b44; background: #0d1117; }
+
+  /* RESULT BOX */
+  .result-box {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #2a2f3e;
+    background: #1a1f2e;
+    transition: all 0.3s;
+  }
+  .result-box.has-result {
+    background: linear-gradient(135deg, #1e2e1e, #111);
+    border-color: #4caf50;
+  }
+  .result-label { font-size: 10px; letter-spacing: 2px; color: #666; text-transform: uppercase; }
+  .result-sub { font-size: 10px; color: #444; margin-top: 3px; }
+  .result-val {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+    font-family: monospace;
+  }
+  .result-val.has-val { color: #4caf50; }
+
+  /* NOTE */
+  .note-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #111318;
+    border: 1px solid #2a2f3e;
+    border-radius: 8px;
+    color: #999;
+    font-size: 13px;
+    font-family: Georgia, serif;
+    outline: none;
+    margin-bottom: 14px;
+  }
+  .note-input:focus { border-color: #555; }
+
+  /* SAVE BUTTON */
+  .save-btn {
+    width: 100%;
+    padding: 16px;
+    background: #333;
+    border: none;
+    border-radius: 8px;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: not-allowed;
+    font-family: Georgia, serif;
+    transition: all 0.3s;
+  }
+  .save-btn.ready {
+    background: #c8a84b;
+    color: #000;
+    cursor: pointer;
+  }
+  .save-btn.done {
+    background: #2d5a2d;
+    color: #aeffae;
+    cursor: default;
+  }
+
+  .benchmark-msg {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+  .benchmark-msg .gold { color: #c8a84b; }
+
+  /* HISTORY */
+  .session-card {
+    background: #1a1f2e;
+    border: 1px solid #2a2f3e;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .session-card.game { border-left: 4px solid #4a90d9; }
+  .session-card.wiffle { border-left: 4px solid #c8a84b; }
+  .session-type {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .session-type.game { color: #4a90d9; }
+  .session-type.wiffle { color: #c8a84b; }
+  .session-swings {
+    font-size: 10px;
+    color: #444;
+    font-family: monospace;
+    margin-top: 3px;
+    word-break: break-all;
+  }
+  .session-note {
+    font-size: 11px;
+    color: #555;
+    font-style: italic;
+    margin-top: 3px;
+  }
+  .session-avg {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    font-family: monospace;
+    white-space: nowrap;
+  }
+  .del-btn {
+    background: transparent;
+    border: 1px solid #2a2f3e;
+    border-radius: 6px;
+    color: #444;
+    cursor: pointer;
+    padding: 5px 8px;
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  .empty-msg {
+    text-align: center;
+    color: #333;
+    padding: 50px 0;
+    font-size: 15px;
+  }
+
+  /* PROGRESS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stats-card {
+    background: #1a1f2e;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .stats-card.game { border: 1px solid #4a90d933; }
+  .stats-card.wiffle { border: 1px solid #c8a84b33; }
+  .stats-card-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .stats-card-val {
+    font-size: 22px;
+    font-weight: bold;
+    font-family: monospace;
+  }
+  .stats-card.game .stats-card-val { color: #4a90d9; }
+  .stats-card.wiffle .stats-card-val { color: #c8a84b; }
+
+  .chart-card {
+    background: #1a1f2e;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2a2f3e;
+  }
+  .chart-note {
+    text-align: center;
+    font-size: 11px;
+    color: #444;
+    margin-top: 14px;
+  }
+  .chart-note .gold { color: #c8a84b; }
+  .chart-placeholder {
+    text-align: center;
+    color: #333;
+    padding: 40px 0;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Mastery Sports</div>
+  <div class="header-title">⚾ Bat Speed Tracker</div>
+  <div class="header-stats">
+    <div class="stat-box">
+      <div class="stat-label">Game Bat Latest</div>
+      <div class="stat-val empty" id="hdr-game">—</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Wiffle Bat Latest</div>
+      <div class="stat-val empty" id="hdr-wiffle">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('entry', this)">📊 Log Session</button>
+  <button class="tab" onclick="showTab('history', this)">📋 History</button>
+  <button class="tab" onclick="showTab('progress', this)">📈 Progress</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ENTRY TAB -->
+  <div id="tab-entry" class="tab-panel active">
+    <div class="bat-toggle">
+      <button class="bat-btn active-game" id="btn-game" onclick="setBatType('game')">🏏 Game Bat</button>
+      <button class="bat-btn" id="btn-wiffle" onclick="setBatType('wiffle')">🟡 Wiffle Bat</button>
+    </div>
+
+    <div class="swing-card">
+      <div class="card-label">Enter 10 Swing Readings (mph)</div>
+      <div class="swing-grid" id="swing-grid"></div>
+    </div>
+
+    <div class="result-box" id="result-box">
+      <div>
+        <div class="result-label">Calculated Average</div>
+        <div class="result-sub">Drop 3 lowest → avg remaining 7</div>
+      </div>
+      <div class="result-val" id="result-val">—</div>
+    </div>
+
+    <input class="note-input" id="note-input" type="text" placeholder="Optional note (weather, how you felt, grip...)" maxlength="100">
+
+    <button class="save-btn" id="save-btn" onclick="saveSession()">Enter at least 7 readings</button>
+    <div class="benchmark-msg" id="benchmark-msg"></div>
+  </div>
+
+  <!-- HISTORY TAB -->
+  <div id="tab-history" class="tab-panel">
+    <div id="history-list"></div>
+    <div class="swing-card" style="margin-top:20px">
+      <div class="card-label">Backup &amp; Restore</div>
+      <button class="save-btn ready" style="margin-bottom:10px" onclick="exportData()">Export Backup</button>
+      <p style="font-size:11px;color:#555;margin-bottom:16px;line-height:1.5">Saves all your sessions to a file. Do this now and then so you never lose your numbers.</p>
+      <button class="save-btn ready" style="background:#1e3a5f;color:#fff" onclick="document.getElementById('importFile').click()">Import Backup</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <p style="font-size:11px;color:#555;margin-top:10px;line-height:1.5">Restores from a backup file. It adds to what you have and won't duplicate sessions.</p>
+      <div class="benchmark-msg" id="backup-msg"></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS TAB -->
+  <div id="tab-progress" class="tab-panel">
+    <div class="stats-grid">
+      <div class="stats-card game">
+        <div class="stats-card-label">Game Sessions</div>
+        <div class="stats-card-val" id="stat-game-count">0</div>
+      </div>
+      <div class="stats-card game">
+        <div class="stats-card-label">Game Bat Best</div>
+        <div class="stats-card-val" id="stat-game-best">—</div>
+      </div>
+      <div class="stats-card wiffle">
+        <div class="stats-card-label">Wiffle Sessions</div>
+        <div class="stats-card-val" id="stat-wiffle-count">0</div>
+      </div>
+      <div class="stats-card wiffle">
+        <div class="stats-card-label">Wiffle Bat Best</div>
+        <div class="stats-card-val" id="stat-wiffle-best">—</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="card-label">Speed Over Time</div>
+      <div id="chart-wrap">
+        <div class="chart-placeholder" id="chart-placeholder">Log at least 2 sessions to see your progress chart.</div>
+        <canvas id="speedChart" style="display:none;"></canvas>
+      </div>
+      <div class="chart-note">
+        🏠 Home run threshold: <span class="gold">75 mph</span> on a 300ft field &nbsp;·&nbsp; 4 ft per mph
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'bat-speed-tracker-v1';
+let sessions = [];
+let batType = 'game';
+let swings = Array(10).fill('');
+let currentAvg = null;
+let chartInstance = null;
+
+// --- STORAGE ---
+function load() {
+  try {
+    const d = localStorage.getItem(STORAGE_KEY);
+    if (d) sessions = JSON.parse(d);
+  } catch(e) {}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions)); } catch(e) {}
+}
+
+// --- TABS ---
+function showTab(name, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+  if (name === 'history') renderHistory();
+  if (name === 'progress') renderProgress();
+}
+
+// --- BAT TYPE ---
+function setBatType(type) {
+  batType = type;
+  document.getElementById('btn-game').className = 'bat-btn' + (type === 'game' ? ' active-game' : '');
+  document.getElementById('btn-wiffle').className = 'bat-btn' + (type === 'wiffle' ? ' active-wiffle' : '');
+}
+
+// --- BUILD SWING GRID ---
+function buildGrid() {
+  const grid = document.getElementById('swing-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'swing-cell';
+    cell.innerHTML = `<div class="swing-num">#${i+1}</div>
+      <input class="swing-input" id="s${i}" type="number" inputmode="decimal" pattern="[0-9]*" placeholder="—" min="0" max="200" onchange="onSwingChange(${i}, this.value)" oninput="onSwingChange(${i}, this.value)">`;
+    grid.appendChild(cell);
+  }
+}
+
+function onSwingChange(i, val) {
+  swings[i] = val;
+  document.getElementById('s' + i).classList.toggle('filled', val !== '');
+  calcAndDisplay();
+}
+
+function calcAvg() {
+  const nums = swings.map(Number).filter(n => !isNaN(n) && n > 0);
+  if (nums.length < 7) return null;
+  const sorted = [...nums].sort((a, b) => a - b);
+  const top7 = sorted.slice(nums.length - 7);
+  return (top7.reduce((a, b) => a + b, 0) / 7).toFixed(1);
+}
+
+function calcAndDisplay() {
+  currentAvg = calcAvg();
+  const box = document.getElementById('result-box');
+  const val = document.getElementById('result-val');
+  const btn = document.getElementById('save-btn');
+  const msg = document.getElementById('benchmark-msg');
+
+  if (currentAvg) {
+    box.classList.add('has-result');
+    val.className = 'result-val has-val';
+    val.textContent = currentAvg + ' mph';
+    btn.className = 'save-btn ready';
+    btn.textContent = 'Save — ' + currentAvg + ' mph';
+    // benchmark
+    if (batType === 'game') {
+      const diff = (75 - parseFloat(currentAvg)).toFixed(1);
+      if (parseFloat(currentAvg) >= 75) {
+        msg.innerHTML = '🏠 <span class="gold">You\'re at home run territory! (75+ mph)</span>';
+      } else {
+        msg.innerHTML = 'Need <span class="gold">' + diff + ' more mph</span> to reach home run range';
+      }
+    } else {
+      msg.innerHTML = '';
+    }
+  } else {
+    box.classList.remove('has-result');
+    val.className = 'result-val';
+    val.textContent = '—';
+    btn.className = 'save-btn';
+    const filled = swings.filter(s => s !== '').length;
+    btn.textContent = filled >= 7 ? 'Enter at least 7 readings' : 'Enter at least 7 readings';
+    msg.innerHTML = '';
+  }
+}
+
+// --- SAVE ---
+function saveSession() {
+  if (!currentAvg) return;
+  const session = {
+    id: Date.now(),
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    batType,
+    swings: swings.map(Number).filter(n => !isNaN(n) && n > 0),
+    avg: parseFloat(currentAvg),
+    note: document.getElementById('note-input').value.trim(),
+  };
+  sessions.push(session);
+  save();
+  updateHeader();
+
+  // Reset
+  swings = Array(10).fill('');
+  document.getElementById('note-input').value = '';
+  buildGrid();
+  currentAvg = null;
+  calcAndDisplay();
+
+  const btn = document.getElementById('save-btn');
+  btn.className = 'save-btn done';
+  btn.textContent = '✓ Session Saved!';
+  setTimeout(() => {
+    btn.className = 'save-btn';
+    btn.textContent = 'Enter at least 7 readings';
+  }, 2000);
+}
+
+// --- HEADER ---
+function updateHeader() {
+  const game = sessions.filter(s => s.batType === 'game');
+  const wiffle = sessions.filter(s => s.batType === 'wiffle');
+  const gl = game.length ? game[game.length-1].avg + ' mph' : '—';
+  const wl = wiffle.length ? wiffle[wiffle.length-1].avg + ' mph' : '—';
+  const gEl = document.getElementById('hdr-game');
+  const wEl = document.getElementById('hdr-wiffle');
+  gEl.textContent = gl;
+  gEl.className = 'stat-val' + (game.length ? '' : ' empty');
+  wEl.textContent = wl;
+  wEl.className = 'stat-val' + (wiffle.length ? '' : ' empty');
+}
+
+// --- HISTORY ---
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (!sessions.length) {
+    list.innerHTML = '<div class="empty-msg">No sessions logged yet.</div>';
+    return;
+  }
+  const reversed = [...sessions].reverse();
+  list.innerHTML = reversed.map(s => `
+    <div class="session-card ${s.batType}">
+      <div style="flex:1;min-width:0">
+        <div class="session-type ${s.batType}">${s.batType === 'game' ? '🏏 Game Bat' : '🟡 Wiffle Bat'} · ${s.date}</div>
+        <div class="session-swings">[${s.swings.join(', ')}]</div>
+        ${s.note ? `<div class="session-note">${s.note}</div>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <div class="session-avg">${s.avg} mph</div>
+        <button class="del-btn" onclick="deleteSession(${s.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function deleteSession(id) {
+  sessions = sessions.filter(s => s.id !== id);
+  save();
+  updateHeader();
+  renderHistory();
+}
+
+// --- PROGRESS ---
+function renderProgress() {
+  const game = sessions.filter(s => s.batType === 'game');
+  const wiffle = sessions.filter(s => s.batType === 'wiffle');
+  document.getElementById('stat-game-count').textContent = game.length;
+  document.getElementById('stat-wiffle-count').textContent = wiffle.length;
+  document.getElementById('stat-game-best').textContent = game.length ? Math.max(...game.map(s => s.avg)) + ' mph' : '—';
+  document.getElementById('stat-wiffle-best').textContent = wiffle.length ? Math.max(...wiffle.map(s => s.avg)) + ' mph' : '—';
+
+  const canvas = document.getElementById('speedChart');
+  const placeholder = document.getElementById('chart-placeholder');
+
+  if (sessions.length < 2) {
+    canvas.style.display = 'none';
+    placeholder.style.display = 'block';
+    return;
+  }
+
+  placeholder.style.display = 'none';
+  canvas.style.display = 'block';
+
+  const labels = [...new Set(sessions.map(s => s.date))];
+  const gameData = labels.map(d => { const s = game.find(x => x.date === d); return s ? s.avg : null; });
+  const wiffleData = labels.map(d => { const s = wiffle.find(x => x.date === d); return s ? s.avg : null; });
+
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+  chartInstance = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Game Bat',
+          data: gameData,
+          borderColor: '#4a90d9',
+          backgroundColor: '#4a90d922',
+          pointBackgroundColor: '#4a90d9',
+          pointRadius: 5,
+          tension: 0.3,
+          spanGaps: true,
+        },
+        {
+          label: 'Wiffle Bat',
+          data: wiffleData,
+          borderColor: '#c8a84b',
+          backgroundColor: '#c8a84b22',
+          pointBackgroundColor: '#c8a84b',
+          pointRadius: 5,
+          tension: 0.3,
+          spanGaps: true,
+        },
+        {
+          label: 'HR Threshold (75 mph)',
+          data: labels.map(() => 75),
+          borderColor: '#ff444466',
+          borderDash: [6, 4],
+          pointRadius: 0,
+          borderWidth: 1.5,
+          spanGaps: true,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#888', font: { family: 'Georgia' }, boxWidth: 12 }
+        },
+        tooltip: {
+          backgroundColor: '#0d1117',
+          borderColor: '#2a2f3e',
+          borderWidth: 1,
+          titleColor: '#aaa',
+          bodyColor: '#fff',
+          callbacks: {
+            label: ctx => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${ctx.parsed.y} mph` : ''
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#555', font: { size: 11 } },
+          grid: { color: '#2a2f3e' }
+        },
+        y: {
+          ticks: { color: '#555', font: { size: 11 }, callback: v => v + ' mph' },
+          grid: { color: '#2a2f3e' }
+        }
+      }
+    }
+  });
+}
+
+// --- BACKUP ---
+function backupMsg(t){ const m=document.getElementById('backup-msg'); m.textContent=t; setTimeout(()=>{m.textContent='';},3000); }
+function exportData() {
+  const backup = { version: 1, exported: new Date().toISOString(), sessions: sessions };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'bat_speed_backup.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  backupMsg('Backup saved');
+}
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.sessions || !Array.isArray(data.sessions)) { backupMsg('Invalid backup file'); return; }
+      const ids = new Set(sessions.map(x => x.id));
+      let added = 0;
+      data.sessions.forEach(x => { if (!ids.has(x.id)) { sessions.push(x); added++; } });
+      sessions.sort((a, b) => a.id - b.id);
+      save(); updateHeader(); renderHistory();
+      backupMsg(added > 0 ? 'Imported ' + added + ' session' + (added > 1 ? 's' : '') : 'No new sessions to add');
+    } catch (err) { backupMsg('Could not read file'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// --- INIT ---
+load();
+buildGrid();
+updateHeader();
+</script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
