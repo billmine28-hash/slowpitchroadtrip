@@ -265,13 +265,18 @@
     if (m) { c = tidy(m[1]); if (m[2].toUpperCase() !== st) c += ", " + m[2].toUpperCase(); else return c + ", " + st; }
     else c = tidy(c);
     c = c.replace(/(^|[\s\-])([a-z])/g, function (m, p, l) { return p + l.toUpperCase(); });
+    /* "Morristown Tn" with state TN: drop the repeated state from the city. */
+    if (/^[A-Z]{2}$/.test(st)) c = c.replace(new RegExp("^(.+?)[\\s,]+" + st + "$", "i"), "$1");
     return [c, st].filter(Boolean).join(", ");
   }
 
   /* Display only. What people typed stays in the database. */
   var POS = /^(p|c|r|ss|of|if|inf|rf|lf|cf|rc|lc|dh|[123]b)$/i;
+  var NAME_PARTS = /^(van|von|de|del|della|der|den|la|le|du|da|di|dos|das|bin|al|el|st)$/;
   function tidyName(s) {
-    return tidy(String(s || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").replace(/ ([a-z])(\.?)$/, function (m, l, d) { return " " + l.toUpperCase() + d; }));
+    var n = tidy(String(s || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").replace(/ ([a-z])(\.?)$/, function (m, l, d) { return " " + l.toUpperCase() + d; }));
+    /* Mixed-case name with one lower-case word ("Clyde mulkey"): capitalize that word. */
+    return n.replace(/(^|\s)([a-z])([a-z]+)(?=\s|$)/g, function (m, p, a, b) { return NAME_PARTS.test(a + b) ? m : p + a.toUpperCase() + b; });
   }
   function tidyPositions(s) {
     var t = String(s || "").trim().replace(/\s*,\s*/g, ", ").replace(/[.,]+$/, "").replace(/\b([123])b\b/gi, "$1B");
