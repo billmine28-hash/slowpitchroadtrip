@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Softball Teams Looking for Players, With Possible Matches | Slowpitch Road Trip</title>
+<meta name="description" content="Senior slowpitch teams that need players, next to free agents nearby who fit their age group and position. Free, updated from the public board.">
+<link rel="canonical" href="https://slowpitchroadtrip.com/matches.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slowpitch Road Trip">
+<meta property="og:title" content="Senior Softball Teams Looking for Players, With Possible Matches | Slowpitch Road Trip">
+<meta property="og:description" content="Senior slowpitch teams that need players, next to free agents nearby who fit their age group and position. Free, updated from the public board.">
+<meta property="og:url" content="https://slowpitchroadtrip.com/matches.html">
+<meta property="og:image" content="https://slowpitchroadtrip.com/images/og-image-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=12">
+<style>
+  .m-team { background: var(--night-2); border-top: 4px solid var(--ball); border-radius: 4px; padding: 18px 20px; margin: 0 0 18px; }
+  .m-team h2 { margin: 0 0 6px; font-size: 1.7rem; }
+  .m-team p { margin: 0 0 8px; overflow-wrap: anywhere; }
+  .m-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .m-list li { border-left: 3px solid var(--ball); padding: 4px 0 4px 12px; overflow-wrap: anywhere; }
+  .m-list span { display: block; color: var(--mist); font-size: .9rem; }
+  .m-team summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<a class="promo" href="index.html#e-h"><strong>New senior tournaments by email</strong>, about once a month. Free, with a bonus Season Tracker. <span>Sign up &rarr;</span></a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Slowpitch Road Trip home"><img src="images/logo-small.png" alt="Slowpitch Road Trip logo" width="120" height="80"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="tournaments.html">Tournaments</a>
+      <a href="results.html">Results</a>
+      <a href="freeagents.html" aria-current="page">Free agents</a>
+      <a href="reviews.html">Bat reviews</a>
+      <a href="performance.html" class="stack">Performance<br>Center</a>
+      <a href="ratings.html">Ratings</a>
+      <a href="photos.html">Photos</a>
+      <a href="links.html">Links</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section aria-labelledby="m-h">
+    <div class="wrap">
+      <h1 id="m-h">Teams looking and who could fit</h1>
+      <p class="lede">Each team that needs players, with free agents from the <a href="freeagents.html">free agent board</a> who are nearby and in the right age group.</p>
+      <p class="updated">A player is shown when the team and player list the same men&rsquo;s or women&rsquo;s play, the player is in the same or a bordering state, the player&rsquo;s age group is the team&rsquo;s or up to 5 years older, and the position fits where both list one. These are suggestions from what people typed. Check with each other before counting on it. Some players travel farther, so see the full board too.</p>
+      <p><a class="linkbtn" href="freeagents.html">Add yourself or your team</a></p>
+      <p id="m-status" role="status">Loading the latest listings&hellip;</p>
+      <div id="m-teams"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Independent directory of listed events. Not an official association schedule. Confirm details with the organizer before booking.</p>
+    <p>Slowpitch Road Trip is not affiliated with any tournament organization named on this site. Names are used only to identify the organizer.</p>
+    <p><a href="reps.html">Equipment reps and industry contacts</a></p>
+    <p><a href="feedback.html">Send feedback</a></p>
+    <p><a href="https://ko-fi.com/slowpitchroadtrip" target="_blank" rel="noopener noreferrer">Help keep the page running</a></p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms of use</a> &middot; <a href="accessibility.html">Accessibility</a></p>
+    <p><a href="contact.html">Contact us</a></p>
+  </div>
+</footer>
+
+<script data-goatcounter="https://slowpitchroadtrip.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="/outbound-clicks.js" defer></script>
+<script>
+(function () {
+  var SUPABASE_URL = "https://dvbgmbyxvmocohmikvga.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_S_mAA_hBwyo2vvh2pJPC5A_fRPg7whu";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+  function hdr(extra) { var h = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }; for (var k in extra) h[k] = extra[k]; return h; }
+
+  var STATE_NAMES = ("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NS Nova Scotia|ON Ontario|QC Quebec|SK Saskatchewan").split("|");
+  var STATE_CODES = {};
+  STATE_NAMES.forEach(function (p) { var code = p.slice(0, 2); STATE_CODES[code.toLowerCase()] = code; STATE_CODES[p.slice(3).toLowerCase()] = code; });
+  function stateCodes(s) {
+    var parts = String(s || "").replace(/\./g, "").replace(/,?\s*canada\s*$/i, "").split(/[\/,&]/);
+    return uniq(parts.map(function (p) { p = p.trim(); return STATE_CODES[p.toLowerCase()] || p; }));
+  }
+  function allStates(list) { return uniq([].concat.apply([], list.map(function (x) { return stateCodes(x.state); }))).sort(); }
+
+  /* Display only: fix entries typed all lower case or all capitals. Mixed case is left as typed. */
+  function tidy(s) {
+    s = String(s || "").trim();
+    if (!s || (s !== s.toLowerCase() && (s !== s.toUpperCase() || s.length < 4))) return s;
+    return s.toLowerCase().replace(/(^|[\s\-\/.(])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+  }
+  function tidyPlace(city, state) {
+    var c = String(city || "").trim(), st = String(state || "").trim();
+    st = /^[a-z]{2}([\/, ]+[a-z]{2})*$/i.test(st) ? st.toUpperCase() : (STATE_CODES[st.toLowerCase().replace(/\./g, "")] || tidy(st));
+    var m = c.match(/^(.*?),\s*([a-z]{2})$/i);
+    if (m) { c = tidy(m[1]); if (m[2].toUpperCase() !== st) c += ", " + m[2].toUpperCase(); else return c + ", " + st; }
+    else c = tidy(c);
+    c = c.replace(/(^|[\s\-])([a-z])/g, function (m, p, l) { return p + l.toUpperCase(); });
+    /* "Morristown Tn" with state TN: drop the repeated state from the city. */
+    if (/^[A-Z]{2}$/.test(st)) c = c.replace(new RegExp("^(.+?)[\\s,]+" + st + "$", "i"), "$1");
+    return [c, st].filter(Boolean).join(", ");
+  }
+
+  /* Display only. What people typed stays in the database. */
+  var POS = /^(p|c|r|ss|of|if|inf|rf|lf|cf|rc|lc|dh|[123]b)$/i;
+  var NAME_PARTS = /^(van|von|de|del|della|der|den|la|le|du|da|di|dos|das|bin|al|el|st)$/;
+  function tidyName(s) {
+    var n = tidy(String(s || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").replace(/ ([a-z])(\.?)$/, function (m, l, d) { return " " + l.toUpperCase() + d; }));
+    /* Mixed-case name with one lower-case word ("Clyde mulkey"): capitalize that word. */
+    return n.replace(/(^|\s)([a-z])([a-z]+)(?=\s|$)/g, function (m, p, a, b) { return NAME_PARTS.test(a + b) ? m : p + a.toUpperCase() + b; });
+  }
+  function tidyPositions(s) {
+    var t = String(s || "").trim().replace(/\s*,\s*/g, ", ").replace(/[.,]+$/, "").replace(/\b([123])b\b/gi, "$1B");
+    if (t.split(/[\s,\/()]+/).every(function (w) { return !w || POS.test(w); })) return t.toUpperCase();
+    return t.split(/([,\/])/).map(function (p) { var w = p.trim(); return POS.test(w) ? p.replace(w, w.toUpperCase()) : p; }).join("");
+  }
+  // Someone who signed up twice (say 60+ and 65+) gets one card with both divisions.
+  function combine(list) {
+    var seen = {}, out = [];
+    list.forEach(function (a) {
+      var key = (tidyName(a.name) + "|" + a.email).toLowerCase().replace(/[.\s]/g, ""), b = seen[key];
+      if (!b) { b = seen[key] = {}; for (var k in a) b[k] = a[k]; b.divs = [a.div]; out.push(b); return; }
+      if (b.divs.indexOf(a.div) < 0) b.divs.push(a.div);
+      ["city", "state", "gender", "positions", "travel", "note"].forEach(function (k) { if (!b[k]) b[k] = a[k]; });
+    });
+    out.forEach(function (b) { b.divs.sort(); });
+    return out;
+  }
+
+    // Position filter and sort. Positions are typed freely, so match common spellings.
+  function hasPos(text, group) {
+    var t = " " + String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+    var re = { P: / (p|pitch|pitcher) /, C: / (c|catch|catcher) /, IF: / (1b|2b|3b|ss|if|inf|infield|first|second|third|short|shortstop|rc|lc) /, OF: / (of|lf|cf|rf|outfield|left|center|right) / }[group];
+    return re ? re.test(t) : true;
+  }
+  var BORDERS = {AL:"FL GA MS TN",AZ:"CA CO NV NM UT",AR:"LA MO MS OK TN TX",CA:"AZ NV OR",CO:"AZ KS NE NM OK UT WY",CT:"MA NY RI",DE:"MD NJ PA",DC:"MD VA",FL:"AL GA",GA:"AL FL NC SC TN",ID:"MT NV OR UT WA WY BC",IL:"IN IA KY MO WI",IN:"IL KY MI OH",IA:"IL MN MO NE SD WI",KS:"CO MO NE OK",KY:"IL IN MO OH TN VA WV",LA:"AR MS TX",ME:"NH NB QC",MD:"DE PA VA WV DC",MA:"CT NH NY RI VT",MI:"IN OH WI ON",MN:"IA ND SD WI MB ON",MS:"AL AR LA TN",MO:"AR IL IA KS KY NE OK TN",MT:"ID ND SD WY AB BC SK",NE:"CO IA KS MO SD WY",NV:"AZ CA ID OR UT",NH:"ME MA VT",NJ:"DE NY PA",NM:"AZ CO OK TX",NY:"CT MA NJ PA VT ON QC",NC:"GA SC TN VA",ND:"MN MT SD MB SK",OH:"IN KY MI PA WV",OK:"AR CO KS MO NM TX",OR:"CA ID NV WA",PA:"DE MD NJ NY OH WV",RI:"CT MA",SC:"GA NC",SD:"IA MN MT NE ND WY",TN:"AL AR GA KY MS MO NC VA",TX:"AR LA NM OK",UT:"AZ CO ID NV WY",VT:"MA NH NY QC",VA:"KY MD NC TN WV DC",WA:"ID OR BC",WV:"KY MD OH PA VA",WI:"IL IA MI MN",WY:"CO ID MT NE SD UT",AB:"BC SK MT",BC:"AB WA ID MT",MB:"SK ON MN ND",SK:"AB MB MT ND",ON:"MB QC NY MI MN",QC:"ON NB NY VT ME",NB:"QC NS ME",NS:"NB"};
+
+  function $(id) { return document.getElementById(id); }
+  function near(a, b) {
+    var x = stateCodes(a), y = stateCodes(b);
+    return x.some(function (s) { return y.some(function (t) { return s === t || (BORDERS[t] || "").split(" ").indexOf(s) >= 0; }); });
+  }
+  function same(a, b) {
+    var y = stateCodes(b);
+    return stateCodes(a).some(function (s) { return y.indexOf(s) >= 0; });
+  }
+  /* Which field positions a typed line mentions. Empty means "cannot tell". "all" fits anyone. */
+  function groups(text) {
+    var t = String(text || "").toLowerCase();
+    if (/\b(all|any|utility|every)\b/.test(t)) return ["P", "C", "IF", "OF"];
+    return ["P", "C", "IF", "OF"].filter(function (g) { return hasPos(t, g); });
+  }
+  function fits(p, t) {
+    var min = parseInt(t.division, 10);
+    if (!t.gender || p.gender !== t.gender || !min || !near(p.state, t.state)) return false;
+    if (!p.divs.some(function (d) { var n = parseInt(d, 10); return n >= min && n - min <= 5; })) return false;
+    var need = groups(t.positions_needed), has = groups(p.positions);
+    return !need.length || !has.length || need.some(function (g) { return has.indexOf(g) >= 0; });
+  }
+  function person(p) {
+    return '<li><strong>' + esc(tidyName(p.name)) + '</strong>' +
+      '<span>' + esc(p.divs.join(", ")) + " \u00b7 " + esc(tidyPlace(p.city, p.state)) + (p.positions ? " \u00b7 " + esc(tidyPositions(p.positions)) : "") + '</span>' +
+      '<a href="mailto:' + esc(p.email) + '?subject=' + encodeURIComponent("Free agent: tournament team?") + '">Contact</a></li>';
+  }
+  function card(t, list) {
+    var first = list.slice(0, 6), rest = list.slice(6);
+    var none = !t.gender ? "This team has not said men\u2019s or women\u2019s, so we are not suggesting players." : "No nearby player is listed yet.";
+    return '<article class="m-team"><h2>' + esc(t.team) + '</h2>' +
+      '<p><span class="chip">' + esc(t.division) + '</span> ' + (t.gender ? '<span class="chip">' + (t.gender === "Women" ? "Women\u2019s" : "Men\u2019s") + '</span> ' : "") + esc(tidyPlace(t.city, t.state)) + '</p>' +
+      (t.positions_needed ? '<p><strong>Needs:</strong> ' + esc(t.positions_needed) + '</p>' : "") +
+      (t.tournaments ? '<p><strong>Playing:</strong> ' + esc(t.tournaments) + '</p>' : "") +
+      (t.note ? '<p>' + esc(t.note) + '</p>' : "") +
+      '<a class="linkbtn" href="mailto:' + esc(t.email) + '?subject=' + encodeURIComponent("Interested in playing for " + t.team) + '">Contact the team</a>' +
+      (list.length ? '<p style="margin-top:14px"><strong>' + list.length + ' player' + (list.length === 1 ? "" : "s") + ' who could fit</strong></p><ul class="m-list">' + first.map(person).join("") + '</ul>' +
+        (rest.length ? '<details><summary>Show ' + rest.length + ' more</summary><ul class="m-list">' + rest.map(person).join("") + '</ul></details>' : "")
+        : '<p style="margin-top:14px">' + none + '</p>') +
+      '</article>';
+  }
+  function get(path) {
+    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: hdr() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  Promise.all([
+    get("free_agents?select=name,city,state,division,gender,positions,email,created_at&order=created_at.desc"),
+    get("teams_looking?select=team,city,state,division,gender,positions_needed,tournaments,note,email,created_at&order=created_at.desc")
+  ]).then(function (res) {
+    var players = combine(res[0].map(function (r) { r.div = r.division; return r; }));
+    var rows = res[1].map(function (t) {
+      var list = players.filter(function (p) { return p.email !== t.email && fits(p, t); });
+      /* Same state first; the newest listings stay in order within each group. */
+      list = list.filter(function (p) { return same(p.state, t.state); }).concat(list.filter(function (p) { return !same(p.state, t.state); }));
+      return { t: t, list: list };
+    });
+    rows.sort(function (a, b) { return (b.list.length ? 1 : 0) - (a.list.length ? 1 : 0); });
+    $("m-status").textContent = rows.length + " team" + (rows.length === 1 ? "" : "s") + " looking for players";
+    $("m-teams").innerHTML = rows.map(function (r) { return card(r.t, r.list); }).join("");
+  }).catch(function () { $("m-status").textContent = "The list could not be loaded right now. Please try again later."; });
+})();
+</script>
+</body>
+</html>
