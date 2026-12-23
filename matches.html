@@ -23,6 +23,10 @@
   .m-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
   .m-list li { border-left: 3px solid var(--ball); padding: 4px 0 4px 12px; overflow-wrap: anywhere; }
   .m-list span { display: block; color: var(--mist); font-size: .9rem; }
+  .m-add { margin: 0 0 8px; }
+  .m-how summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+  .m-pick { max-width: 320px; margin: 4px 0 16px; }
+  .m-list a.linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; margin-top: 6px; }
   .m-team summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; margin-top: 8px; }
 </style>
 </head>
@@ -53,8 +57,9 @@
     <div class="wrap">
       <h1 id="m-h">Teams looking and who could fit</h1>
       <p class="lede">Each team that needs players, with free agents from the <a href="freeagents.html">free agent board</a> who are nearby and in the right age group.</p>
-      <p class="updated">A player is shown when the team and player list the same men&rsquo;s or women&rsquo;s play, the player is in the same or a bordering state, the player&rsquo;s age group is the team&rsquo;s or up to 5 years older, and the position fits where both list one. These are suggestions from what people typed. Check with each other before counting on it. Some players travel farther, so see the full board too.</p>
-      <p><a class="linkbtn" href="freeagents.html">Add yourself or your team</a></p>
+      <p class="fa-actions m-add"><a class="btn" href="freeagents.html#fa-join">Add yourself as a player</a> <a class="btn" href="freeagents.html#tm-join">Post your team</a></p>
+      <details class="m-how"><summary>How we pick players</summary><p class="updated">A player is shown when the team and player list the same men&rsquo;s or women&rsquo;s play, the player is in the same or a bordering state, the player&rsquo;s age group is the team&rsquo;s or up to 5 years older, and the position fits where both list one. These are suggestions from what people typed. Check with each other before counting on it. Some players travel farther, so see the full board too.</p></details>
+      <div class="field m-pick"><label for="m-state">Your state</label><select id="m-state"><option value="">All states</option></select></div>
       <p id="m-status" role="status">Loading the latest listings&hellip;</p>
       <div id="m-teams"></div>
     </div>
@@ -170,7 +175,7 @@
   function person(p) {
     return '<li><strong>' + esc(tidyName(p.name)) + '</strong>' +
       '<span>' + esc(p.divs.join(", ")) + " \u00b7 " + esc(tidyPlace(p.city, p.state)) + (p.positions ? " \u00b7 " + esc(tidyPositions(p.positions)) : "") + '</span>' +
-      '<a href="mailto:' + esc(p.email) + '?subject=' + encodeURIComponent("Free agent: tournament team?") + '">Contact</a></li>';
+      '<a class="linkbtn" href="mailto:' + esc(p.email) + '?subject=' + encodeURIComponent("Free agent: tournament team?") + '">Contact</a></li>';
   }
   function card(t, list) {
     var first = list.slice(0, 6), rest = list.slice(6);
@@ -202,8 +207,20 @@
       return { t: t, list: list };
     });
     rows.sort(function (a, b) { return (b.list.length ? 1 : 0) - (a.list.length ? 1 : 0); });
-    $("m-status").textContent = rows.length + " team" + (rows.length === 1 ? "" : "s") + " looking for players";
-    $("m-teams").innerHTML = rows.map(function (r) { return card(r.t, r.list); }).join("");
+    var codes = allStates(rows.map(function (r) { return r.t; }).concat(players));
+    codes.filter(function (c) { return c.length === 2; }).forEach(function (c) { $("m-state").add(new Option(c, c)); });
+    function show() {
+      var st = $("m-state").value;
+      var list = st ? rows.filter(function (r) { return near(r.t.state, st); }) : rows;
+      /* Teams in the chosen state first. */
+      if (st) list = list.filter(function (r) { return same(r.t.state, st); }).concat(list.filter(function (r) { return !same(r.t.state, st); }));
+      $("m-status").textContent = !st ? list.length + " teams looking for players"
+        : list.length ? list.length + " team" + (list.length === 1 ? "" : "s") + " in or next to " + st
+        : "No team is listed in or next to " + st + " yet.";
+      $("m-teams").innerHTML = list.map(function (r) { return card(r.t, r.list); }).join("");
+    }
+    $("m-state").addEventListener("change", show);
+    show();
   }).catch(function () { $("m-status").textContent = "The list could not be loaded right now. Please try again later."; });
 })();
 </script>

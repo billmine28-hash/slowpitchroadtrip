@@ -57,12 +57,13 @@
         <div>
           <h1 id="fa-h">Free agents and teams</h1>
           <p>Senior players looking for a team, and teams looking for players. Find a match, then email directly.</p>
+          <p><a class="btn" href="matches.html">See which players fit each team</a></p>
         </div>
       </div>
 
       <p id="lead" class="lead" hidden>Looking for a team, or a player? Be the first to post.</p>
 
-      <p class="fa-actions"><a class="btn" id="join" href="#fa-join">Add yourself to the list</a> <a class="btn" href="#tm-join">Post a team needing players</a> <a class="linkbtn" href="#tm-list">Jump to teams looking for players</a> <a class="linkbtn" href="matches.html">See possible matches</a></p>
+      <p class="fa-actions"><a class="btn" id="join" href="#fa-join">Add yourself to the list</a> <a class="btn" href="#tm-join">Post a team needing players</a> <a class="linkbtn" href="#tm-list">Jump to teams looking for players</a></p>
 
       <form class="filters" id="fa-filters" onsubmit="return false" aria-label="Filter free agents">
         <div class="field"><label for="fa-state">State</label><select id="fa-state"><option value="">All states</option></select></div>
@@ -212,13 +213,16 @@
     uniq(AGENTS.map(function (a) { return a.div; })).sort().forEach(function (d) { $("fa-div").add(new Option(d, d)); });
   }
 
+  // A link straight to a sign-up form: go back to it after the listings above it have loaded.
+  function toHash() { var h = location.hash; if (h === "#fa-join" || h === "#tm-join") $(h.slice(1)).scrollIntoView({ behavior: "instant" }); }
+
   function load() {
     if (!LIVE) { render(); return; }
     fetch(SUPABASE_URL + "/rest/v1/free_agents?select=name,city,state,division,gender,positions,travel,note,email,created_at&order=created_at.desc", { headers: hdr() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         AGENTS = rows.map(function (r) { return { name: r.name, city: r.city, state: r.state, div: r.division, gender: r.gender, positions: r.positions, travel: r.travel, note: r.note, email: r.email }; });
-        fillFilters(); render();
+        fillFilters(); render(); toHash();
       })
       .catch(function () { $("fa-count").textContent = "The list could not be loaded right now. Please try again later."; });
   }
@@ -358,7 +362,7 @@
         $("tm-state").length = 1; $("tm-div").length = 1;
         allStates(TEAMS).forEach(function (s) { $("tm-state").add(new Option(s, s)); });
         uniq(TEAMS.map(function (t) { return t.division; })).sort().forEach(function (d) { $("tm-div").add(new Option(d, d)); });
-        renderTeams();
+        renderTeams(); toHash();
       })
       .catch(function () { $("tm-count").textContent = "The list could not be loaded right now. Please try again later."; });
   }
