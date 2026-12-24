@@ -47,7 +47,7 @@
     <div class="wrap">
       <p class="crumbs"><a href="../tournaments.html">Tournaments</a> &rsaquo; Browse</p>
       <h1 id="pg-h">Browse senior tournaments</h1>
-      <p class="ev-sub">313 senior slowpitch tournaments, by state and by month</p>
+      <p class="ev-sub" id="ev-n">313 senior slowpitch tournaments, by state and by month</p>
       <section class="ev-signup" aria-labelledby="su-h">
         <div class="ev-signup-body">
           <p class="ev-signup-h" id="su-h"><strong>Get new senior tournaments by email</strong></p>
@@ -130,5 +130,14 @@
 <script data-goatcounter="https://slowpitchroadtrip.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script src="/outbound-clicks.js" defer></script>
+<script>
+fetch("../tournaments.html").then(function (r) { return r.text(); }).then(function (h) {
+  var m = h.match(/var DATA = (\[[\s\S]*?\n  \]);/), e, n = 0, now = new Date(), re = /"?end"?\s*:\s*"(\d{4}-\d\d-\d\d)"/g;
+  if (!m) return;
+  var t = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+  while ((e = re.exec(m[1]))) if (e[1] >= t) n++;
+  if (n) document.getElementById("ev-n").textContent = n + " upcoming senior slowpitch tournaments, by state and by month. Finished ones stay listed too.";
+}).catch(function () {});
+</script>
 </body>
 </html>
