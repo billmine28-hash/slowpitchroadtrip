@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Dugout</title>
+  <meta name="description" content="Lineup builder and game-day board for senior slowpitch softball.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The Dugout">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚾</span>
+      <span class="brand-text">The Dugout</span>
+    </div>
+    <div class="team-name" id="teamName"></div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Main">
+    <button data-tab="roster"><span class="ti">👥</span><span>Roster</span></button>
+    <button data-tab="lineup"><span class="ti">📋</span><span>Lineup</span></button>
+    <button data-tab="game"><span class="ti">🏟️</span><span>Game</span></button>
+    <button data-tab="more"><span class="ti">⚙️</span><span>More</span></button>
+  </nav>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Printable lineup / bench card (filled when printing) -->
+  <div id="printArea" class="print-area"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
