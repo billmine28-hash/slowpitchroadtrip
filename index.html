@@ -21,6 +21,43 @@
 <link rel="stylesheet" href="home-fx.css?v=2">
 <meta name='impact-site-verification' value='810c7230-b660-4c1d-8a21-703cf3a50c02'>
 <meta name='impact-site-verification' value='75f12636-ed1f-4377-94b2-2e6c586a0fc2'>
+<style>
+.hero-home{overflow:hidden}
+.fx-back,.fx-front{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fx-front{z-index:5}
+.fx-dark{position:absolute;inset:0;background:#010308;opacity:0;animation:fxDark 2.2s linear both}
+@keyframes fxDark{0%,18%{opacity:.97}19%{opacity:.5}22%{opacity:.92}25%,40%{opacity:.66}41%{opacity:.24}45%{opacity:.62}48%,62%{opacity:.4}63%{opacity:0}68%{opacity:.34}74%,100%{opacity:0}}
+.fx-tower{position:absolute;width:0;height:0}
+.fx-glow,.fx-beam,.fx-flare{position:absolute;opacity:0;mix-blend-mode:screen;animation:fxOn .5s linear var(--d) forwards}
+.fx-glow{width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,244,205,.75) 9%,rgba(255,230,160,.22) 30%,transparent 66%)}
+.fx-flare{width:900px;height:6px;left:-450px;top:-3px;background:linear-gradient(90deg,transparent,rgba(255,250,225,.95),transparent)}
+.fx-beam{width:560px;height:900px;left:-280px;top:0;transform-origin:50% 0;transform:rotate(var(--r));background:linear-gradient(rgba(255,246,210,.5),rgba(255,246,210,0) 85%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);filter:blur(6px)}
+@keyframes fxOn{0%{opacity:0}12%{opacity:1}28%{opacity:.1}44%{opacity:1}100%{opacity:.62}}
+.fx-beam,.fx-flare{animation:fxOn .5s linear var(--d) forwards,fxOff 1.2s ease 3.8s forwards}
+@keyframes fxOff{to{opacity:.14}}
+.fx-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff,rgba(255,220,110,.8) 30%,rgba(255,200,60,0) 75%);opacity:0;animation:fxFlash .7s ease-out 2.2s}
+@keyframes fxFlash{0%{opacity:1}100%{opacity:0}}
+.fx-ring{position:absolute;left:50%;top:46%;width:120px;height:120px;margin:-60px;border-radius:50%;border:5px solid #ffd45a;opacity:0;animation:fxRing .8s ease-out 2.2s}
+@keyframes fxRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(8)}}
+.hero-home{animation:fxShake .4s linear 2.2s}
+@keyframes fxShake{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(3px,2px)}}
+.fx-logo{position:absolute;left:50%;top:46%;width:min(620px,86%);aspect-ratio:720/487;opacity:0;animation:fxLogo 2.6s ease 2.2s both}
+@keyframes fxLogo{0%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(.94)}18%,72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-90%,-95%) scale(.2)}}
+.fx-logo img{width:100%;height:100%;filter:drop-shadow(0 12px 40px rgba(0,0,0,.85))}
+.fx-logo::after,.brand::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,205,70,.95) 47%,#fff 50%,rgba(255,205,70,.95) 53%,transparent 62%) 150% 0/300% 100% no-repeat;-webkit-mask:url(images/logo.png) center/100% 100% no-repeat;mask:url(images/logo.png) center/100% 100% no-repeat}
+.fx-logo::after{animation:fxShine .9s ease-in-out 2.7s both}
+.brand{position:relative;display:inline-block}.brand img{display:block}
+.brand::after{pointer-events:none;animation:fxLoop 9s ease-in-out 5.2s infinite}
+@keyframes fxShine{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes fxLoop{0%{background-position:150% 0}14%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.fx-back,.fx-front,.brand::after{display:none}.hero-home{animation:none}}
+.fx-seen .fx-back,.fx-seen .fx-front{display:none}.fx-seen .hero-home{animation:none}
+</style>
+<script>
+(function(){try{var d=new Date().toDateString(),k='srt-opening';
+if(localStorage.getItem(k)===d&&location.hash!=='#replay')document.documentElement.className+=' fx-seen';
+else localStorage.setItem(k,d);}catch(e){}})();
+</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -47,6 +84,8 @@
 
 <main id="top">
   <div class="hero hero-home"><div class="fx-photo" aria-hidden="true"></div>
+    <div class="fx-back" aria-hidden="true"><div class="fx-dark"></div><div class="fx-tower" style="--d:.4s;--r:-24deg"><i class="fx-beam"></i><i class="fx-glow"></i><i class="fx-flare"></i></div><div class="fx-tower" style="--d:.9s;--r:6deg"><i class="fx-beam"></i><i class="fx-glow"></i><i class="fx-flare"></i></div><div class="fx-tower" style="--d:1.4s;--r:32deg"><i class="fx-beam"></i><i class="fx-glow"></i><i class="fx-flare"></i></div></div>
+    <div class="fx-front" aria-hidden="true"><div class="fx-flash"></div><div class="fx-ring"></div><div class="fx-logo"><img src="images/logo.png" alt=""></div></div>
     <div class="wrap">
       <div class="age">Built for players age 40 and up</div>
       <h1 class="hero-title">Find your next tournament.</h1>
@@ -487,5 +526,16 @@ document.querySelectorAll(".deal-code .copy").forEach(function (b) {
         async src="//gc.zgo.at/count.js"></script>
 <script src="/outbound-clicks.js" defer></script>
 <script src="home-fx.js?v=1" defer></script>
+<script>
+(function(){
+  var hero=document.querySelector('.hero-home'),t=hero.querySelectorAll('.fx-tower');
+  var pts=[[426,100],[646,216],[1330,160]];
+  function place(){
+    var W=hero.clientWidth,H=hero.clientHeight,k=Math.max(W/1376,H/768),x=(W-1376*k)*.5,y=(H-768*k)*.35;
+    t.forEach(function(el,i){el.style.left=(x+pts[i][0]*k)+'px';el.style.top=(y+pts[i][1]*k)+'px';});
+  }
+  place();addEventListener('resize',place);addEventListener('load',place);
+})();
+</script>
 </body>
 </html>
