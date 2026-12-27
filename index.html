@@ -58,6 +58,27 @@
 if(localStorage.getItem(k)===d&&location.hash!=='#replay')document.documentElement.className+=' fx-seen';
 else localStorage.setItem(k,d);}catch(e){}})();
 </script>
+<style>
+section.road{position:relative;height:270px;padding:0;margin:0;overflow:hidden;background:linear-gradient(#06101f,#13294a 62%,#1c3556)}
+.road svg{display:block;position:absolute}
+.rd-land{left:0;bottom:62px;width:100%;height:120px}
+.rd-asphalt{position:absolute;left:0;right:0;bottom:0;height:62px;background:#15181d;border-top:3px solid #cfd3d8}
+.rd-asphalt::after{content:"";position:absolute;left:0;right:0;top:28px;height:5px;background:repeating-linear-gradient(90deg,#ffc93c 0 40px,transparent 40px 80px);animation:rdDash .45s linear infinite}
+@keyframes rdDash{to{background-position:-80px 0}}
+.road .rd-truck{left:6%;bottom:16px;width:210px;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));animation:rdBounce .5s ease-in-out infinite alternate}
+@keyframes rdBounce{to{transform:translateY(-2px)}}
+.rd-signs{position:absolute;left:0;right:0;top:18px;overflow:hidden;z-index:2}
+.rd-track{display:flex;width:max-content;animation:rdGo 80s linear infinite}
+@keyframes rdGo{to{transform:translateX(-50%)}}
+.rd-signs:hover .rd-track,.rd-signs:focus-within .rd-track,.rd-signs.hold .rd-track{animation-play-state:paused}
+.rd-post{position:relative;margin-right:70px;padding-bottom:66px}
+.rd-post::after{content:"";position:absolute;left:50%;bottom:0;width:6px;margin-left:-3px;height:66px;background:#55606e}
+.rd-sign{display:block;min-width:170px;padding:10px 14px;background:#0b6b3a;color:#fff;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #0b6b3a,0 8px 18px rgba(0,0,0,.45);text-align:center;text-decoration:none;line-height:1.3}
+.rd-sign b{display:block;font-size:1.15rem}.rd-sign span{font-size:.85rem}
+.rd-sign:hover,.rd-sign:focus-visible{background:#0e8448}
+@media (max-width:600px){section.road{height:250px}.road .rd-truck{width:150px}}
+@media (prefers-reduced-motion:reduce){.rd-track,.rd-asphalt::after,.road .rd-truck{animation:none}.rd-signs{overflow-x:auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -101,6 +122,7 @@ else localStorage.setItem(k,d);}catch(e){}})();
     </div>
   </div>
 
+  <section class="road" id="road" aria-label="Upcoming tournament road signs" hidden><svg class="rd-land" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#10213d" d="M0 120V80L130 22 250 82 370 40 520 96 640 34 800 92 930 50 1060 88 1200 46V120Z"/><path fill="#091528" d="M0 120V100L20 100L32 72L44 100L66 100L78 80L90 100L112 100L124 72L136 100L158 100L170 80L182 100L204 100L216 88L228 100L250 100L262 72L274 100L296 100L308 88L320 100L342 100L354 72L366 100L388 100L400 80L412 100L434 100L446 88L458 100L480 100L492 72L504 100L526 100L538 88L550 100L572 100L584 72L596 100L618 100L630 80L642 100L664 100L676 88L688 100L710 100L722 80L734 100L756 100L768 88L780 100L1200 100V120Z"/><path d="M820 118V34" stroke="#3a4a63" stroke-width="3"/><rect x="807" y="22" width="26" height="12" fill="#fff6d0"/><circle cx="820" cy="28" r="26" fill="#fff0b0" opacity=".16"/><path d="M900 118V34" stroke="#3a4a63" stroke-width="3"/><rect x="887" y="22" width="26" height="12" fill="#fff6d0"/><circle cx="900" cy="28" r="26" fill="#fff0b0" opacity=".16"/><path d="M1010 118V34" stroke="#3a4a63" stroke-width="3"/><rect x="997" y="22" width="26" height="12" fill="#fff6d0"/><circle cx="1010" cy="28" r="26" fill="#fff0b0" opacity=".16"/><path d="M800 118Q915 70 1030 118Z" fill="#14502f"/><path d="M880 118L915 96 950 118Z" fill="#7a5533"/></svg><div class="rd-signs"><div class="rd-track"></div></div><div class="rd-asphalt" aria-hidden="true"></div><svg class="rd-truck" viewBox="0 0 210 100" aria-hidden="true"><g stroke="#e7b96a" stroke-width="6" stroke-linecap="round"><path d="M30 46L14 8M46 46L44 6M60 46L76 12"/></g><g fill="#dcf234" stroke="#d3202a" stroke-width="1"><circle cx="70" cy="40" r="7"/><circle cx="83" cy="42" r="7"/></g><path fill="#b3202a" d="M6 46H96V24Q98 16 108 16H144Q152 16 158 26L172 46L198 52Q206 54 206 64V76H6Z"/><path fill="#bfe0ff" d="M106 24H124V44H106ZM130 24H144Q148 24 152 30L162 44H130Z"/><rect x="200" y="58" width="8" height="9" fill="#fff6c0"/><g fill="#0a0a0a" stroke="#9aa3ad" stroke-width="5"><circle cx="46" cy="78" r="17"/><circle cx="166" cy="78" r="17"/></g></svg></section>
   <section id="glance" aria-label="At a glance" hidden>
     <div class="wrap">
       <div class="glance">
@@ -535,6 +557,29 @@ document.querySelectorAll(".deal-code .copy").forEach(function (b) {
     t.forEach(function(el,i){el.style.left=(x+pts[i][0]*k)+'px';el.style.top=(y+pts[i][1]*k)+'px';});
   }
   place();addEventListener('resize',place);addEventListener('load',place);
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('road'),box=sec.querySelector('.rd-signs'),track=sec.querySelector('.rd-track');
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function d(i){var p=i.split('-');return new Date(+p[0],p[1]-1,+p[2]);}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+  fetch('tournaments.html').then(function(r){return r.text();}).then(function(t){
+    var m=t.match(/var DATA = (\[[\s\S]*?\n  \]);/);if(!m)return;
+    var now=new Date();now.setHours(0,0,0,0);var seen={};
+    var list=(new Function('return '+m[1]))().filter(function(r){return d(r.end)>=now&&r.city&&r.state;})
+      .sort(function(a,b){return d(a.start)-d(b.start);})
+      .filter(function(r){var k=r.city+r.state;if(seen[k])return false;return seen[k]=true;}).slice(0,12);
+    if(!list.length)return;
+    function sign(r,copy){var a=d(r.start);
+      return '<div class="rd-post"'+(copy?' aria-hidden="true"':'')+'><a class="rd-sign"'+(copy?' tabindex="-1"':'')+' title="'+esc(r.name)+'" href="tournaments.html?q='+encodeURIComponent(r.name)+'"><b>'+esc(r.city)+', '+esc(r.state)+'</b><span>'+MON[a.getMonth()]+' '+a.getDate()+(r.org&&r.org!=='Director'?' \u00b7 '+esc(r.org):'')+'</span></a></div>';}
+    track.innerHTML=list.map(function(r){return sign(r);}).join('')+list.map(function(r){return sign(r,true);}).join('');
+    sec.hidden=false;
+  }).catch(function(){});
+  var timer;
+  box.addEventListener('touchstart',function(){clearTimeout(timer);box.classList.add('hold');},{passive:true});
+  box.addEventListener('touchend',function(){timer=setTimeout(function(){box.classList.remove('hold');},4000);},{passive:true});
 })();
 </script>
 </body>
