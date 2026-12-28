@@ -40,6 +40,40 @@
 <section aria-labelledby="bi-h"><div class="wrap">
 <h1 id="bi-h">Between Innings</h1>
 <p class="lede">Senior softball humor, for the wait between games.</p>
+<form class="bi-form" id="bi-form" onsubmit="return false" aria-labelledby="bi-q">
+<h2 id="bi-q">What's your best dugout line?</h2>
+<p>Send it in. The good ones make this page.</p>
+<label for="bi-line">Your line</label>
+<textarea id="bi-line" rows="3" maxlength="200"></textarea>
+<label for="bi-name">First name (optional)</label>
+<input id="bi-name" maxlength="40" autocomplete="given-name">
+<label for="bi-state">State (optional)</label>
+<input id="bi-state" maxlength="20" autocomplete="address-level1">
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty <input id="bi-site" tabindex="-1" autocomplete="off"></label></div>
+<button type="button" class="btn" id="bi-send">Send it in</button>
+<p class="updated" id="bi-note" aria-live="polite">If we post it, we show only your line, first name and state.</p>
+</form>
+<style>.bi-form{max-width:640px;margin:8px 0 24px}.bi-form label{display:block;font-weight:700;margin:12px 0 6px;color:var(--ball,#f5b01c)}.bi-form input,.bi-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:4px;border:1px solid #c9d2e3;background:#fff;color:#0a1a33}.bi-form .btn{margin-top:16px}</style>
+<script>
+(function () {
+  var URL_ = "https://dvbgmbyxvmocohmikvga.supabase.co", KEY = "sb_publishable_S_mAA_hBwyo2vvh2pJPC5A_fRPg7whu";
+  var btn = document.getElementById("bi-send");
+  btn.addEventListener("click", function () {
+    var el = function (id) { return document.getElementById(id); };
+    var val = function (id) { return el(id).value.trim(); };
+    var note = el("bi-note");
+    if (val("bi-site")) return;
+    if (!val("bi-line")) { note.textContent = "Type your line first."; el("bi-line").focus(); return; }
+    var row = { topic: "Dugout line", message: val("bi-line") + "\nState: " + (val("bi-state") || "not given"), name: val("bi-name") || "No name", email: null };
+    btn.disabled = true;
+    note.textContent = "Sending...";
+    fetch(URL_ + "/rest/v1/feedback", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); el("bi-line").value = ""; note.textContent = "Got it. Thanks!"; })
+      .catch(function () { note.textContent = "That did not go through. Please try again, or email slowpitchroadtrip@yahoo.com."; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 <div class="bi-grid">
 <figure><img src="images/humor/1-not-done-yet.jpg" alt="We're not done yet." width="1080" height="1080"></figure>
 <figure><img src="images/humor/2-game-five.jpg" alt="Me: I'll just play one game. Also me, game five: Somebody get the ice." width="1080" height="1080"></figure>
