@@ -89,13 +89,13 @@ document.getElementById('chips').addEventListener('click',function(e){var c=e.ta
 document.getElementById('q').addEventListener('input',function(e){term=e.target.value.trim().toLowerCase();draw()});
 async function load(){
   try{
-    var all=[],off=0;
-    for(var k=0;k<20;k++){
-      var r=await fetch(BASE+'/store?format=json'+(off?'&offset='+off:''));
-      if(!r.ok)throw new Error('store '+r.status);
-      var j=await r.json();all=all.concat(j.items||[]);
-      if(j.pagination&&j.pagination.nextPage)off=j.pagination.nextPageOffset;else break;
+    var all=null;
+    // Hourly copy first, then the copy published with the app.
+    var srcs=['https://raw.githubusercontent.com/billmine28-hash/slowpitchroadtrip/store-data/items.json','items.json'];
+    for(var k=0;k<srcs.length&&!all;k++){
+      try{var r=await fetch(srcs[k],{cache:'no-cache'});if(r.ok)all=(await r.json()).items}catch(e){}
     }
+    if(!all)throw new Error('no list');
     if(all.length<3)throw new Error('too few');
     items=all.map(parse).filter(Boolean);
     try{localStorage.setItem('mastery_store',JSON.stringify(items))}catch(e){}

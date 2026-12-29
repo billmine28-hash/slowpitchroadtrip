@@ -1,0 +1,28 @@
+name: Mastery store list
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/mastery-store.yml", ".github/scripts/mastery_items.py"]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Mike's store
+        run: |
+          mkdir out
+          python3 .github/scripts/mastery_items.py out/items.json
+      - name: Save to the store-data branch
+        run: |
+          cd out
+          git init -q -b store-data
+          git config user.name "store-list-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add items.json
+          git commit -q -m "Store list"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" store-data
