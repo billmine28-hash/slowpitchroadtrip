@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mastery Sports Store</title>
+<meta name="theme-color" content="#0a1c4a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mastery">
+<style>
+:root{--navy:#0a1c4a;--deep:#060d24;--card:#0d1838;--line:#1d3a82;--gold:#f6a800;--text:#dfe5f3;--muted:#9aa6c4}
+*{box-sizing:border-box}html,body{margin:0;background:var(--deep);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:44px;height:44px;border-radius:10px}
+.top b{display:block;font-family:Oswald,Impact,sans-serif;color:#fff;letter-spacing:1px;font-size:17px;white-space:nowrap;text-transform:uppercase}
+.top span{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.top a.msg{margin-left:auto;background:linear-gradient(#f6c94a,#e0a623);color:var(--navy);font-weight:700;border-radius:8px;padding:9px 12px;text-decoration:none;font-size:13px;white-space:nowrap}
+.search{margin-top:10px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:#fff;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px}
+.chip.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+main{padding:4px 14px 30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:#fff center/contain no-repeat;display:flex;align-items:center;justify-content:center;color:#999;font-size:30px}
+.pb{padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pn{font-size:14px;line-height:1.25;color:#fff;font-weight:600}
+.pp{margin-top:auto;font-family:Oswald,Impact,sans-serif;color:var(--gold);font-size:18px}
+.pp s{color:var(--muted);font-size:13px;margin-left:6px}
+.out{color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:13px;padding:18px 14px}
+.status{text-align:center;color:var(--muted);padding:40px 14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 14px calc(26px + env(safe-area-inset-bottom))}
+</style></head><body>
+<header><div class="top"><img src="icon-192.png" alt=""><div><b>Mastery Sports</b><span>Play for Something Greater</span></div>
+<a class="msg" href="mailto:mastery55@outlook.com?subject=Question%20for%20Mike">Message Mike</a></div>
+<input class="search" id="q" type="search" placeholder="Search the store" aria-label="Search the store"></header>
+<div class="chips" id="chips"></div>
+<main><div id="status" class="status">Loading the store…</div><div class="grid" id="grid"></div>
+<div class="note" id="note"></div></main>
+<footer>Checkout happens securely on masterysports.com</footer>
+<script>
+var BASE='https://www.masterysports.com';
+var ORDER=['All','Senior Bats','USSSA Bats','Fastpitch','Pre-Owned','Softballs','Gloves','Grips','Apparel','Training','Other'];
+var items=[],cat='All',term='';
+function guessCat(t){
+  if(/pre-?owned|used/i.test(t))return 'Pre-Owned';
+  if(/fast ?pitch|\bFP\b|NFHS/i.test(t))return 'Fastpitch';
+  if(/hat|trucker|flexfit|snapback|jersey|shirt|hoodie/i.test(t))return 'Apparel';
+  if(/glove|mitt/i.test(t))return 'Gloves';
+  if(/grip/i.test(t))return 'Grips';
+  if(/radar|tracker|trainer/i.test(t))return 'Training';
+  if(/\bbat\b/i.test(t))return /USSSA/i.test(t)?'USSSA Bats':'Senior Bats';
+  if(/ball/i.test(t))return 'Softballs';
+  return 'Other';
+}
+function money(n){return '$'+n.toFixed(2)}
+function parse(it){
+  var vs=it.variants||[];if(!vs.length)return null;
+  var av=vs.filter(function(v){return v.unlimited||v.qtyInStock>0}),use=av.length?av:vs;
+  var eff=use.map(function(v){var p=+v.priceMoney.value,sp=+((v.salePriceMoney&&v.salePriceMoney.value)||0);return(v.onSale&&sp>0)?sp:p});
+  var min=Math.min.apply(null,eff),max=Math.max.apply(null,eff);
+  var was=use.filter(function(v){return v.onSale&&+((v.salePriceMoney&&v.salePriceMoney.value)||0)>0}).map(function(v){return+v.priceMoney.value});
+  var u=(it.items&&it.items[0]&&it.items[0].assetUrl)||it.assetUrl||'';
+  return{title:(it.title||'').replace(/\s+/g,' ').trim(),cat:guessCat(it.title||''),
+    price:av.length?((min!==max?'from ':'')+money(min)):'Sold out',sold:!av.length,
+    was:(av.length&&was.length)?money(Math.min.apply(null,was)):'',
+    img:u?u+(u.indexOf('?')<0?'?format=500w':''):'',url:BASE+(it.fullUrl||('/store/p/'+it.urlId))};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chips(){
+  var have={};items.forEach(function(i){have[i.cat]=1});
+  var cs=ORDER.filter(function(c){return c==='All'||have[c]});
+  document.getElementById('chips').innerHTML=cs.map(function(c){return'<button class="chip'+(c===cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+}
+function draw(){
+  var list=items.filter(function(i){return(cat==='All'||i.cat===cat)&&(!term||i.title.toLowerCase().indexOf(term)>-1)});
+  document.getElementById('grid').innerHTML=list.map(function(i){
+    return'<a class="p" href="'+esc(i.url)+'" target="_blank" rel="noopener"><div class="ph" '+(i.img?'style="background-image:url(\''+esc(i.img)+'\')"':'')+'>'+(i.img?'':'&#9918;')+'</div><div class="pb"><div class="pn">'+esc(i.title)+'</div><div class="pp'+(i.sold?' out':'')+'">'+esc(i.price)+(i.was?'<s>'+esc(i.was)+'</s>':'')+'</div></div></a>';
+  }).join('');
+  document.querySelectorAll('.ph[style]').forEach(function(el){var m=/url\(['"]?([^'")]+)/.exec(el.getAttribute('style'));if(!m)return;var im=new Image();im.onerror=function(){el.style.backgroundImage='none';el.innerHTML='&#9918;'};im.src=m[1]});
+  document.getElementById('status').style.display=items.length?'none':'block';
+  document.getElementById('note').textContent=items.length&&!list.length?'Nothing matches that search.':'';
+}
+document.getElementById('chips').addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(!c)return;cat=c;chips();draw()});
+document.getElementById('q').addEventListener('input',function(e){term=e.target.value.trim().toLowerCase();draw()});
+async function load(){
+  try{
+    var all=[],off=0;
+    for(var k=0;k<20;k++){
+      var r=await fetch(BASE+'/store?format=json'+(off?'&offset='+off:''));
+      if(!r.ok)throw new Error('store '+r.status);
+      var j=await r.json();all=all.concat(j.items||[]);
+      if(j.pagination&&j.pagination.nextPage)off=j.pagination.nextPageOffset;else break;
+    }
+    if(all.length<3)throw new Error('too few');
+    items=all.map(parse).filter(Boolean);
+    try{localStorage.setItem('mastery_store',JSON.stringify(items))}catch(e){}
+  }catch(e){
+    try{items=JSON.parse(localStorage.getItem('mastery_store')||'[]')}catch(x){items=[]}
+    if(!items.length)document.getElementById('status').textContent='Can\u2019t reach the store right now. Check your connection and try again.';
+    else document.getElementById('note').textContent='Showing the last saved list (offline).';
+  }
+  chips();draw();
+}
+load();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
