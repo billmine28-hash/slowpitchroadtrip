@@ -81,6 +81,34 @@
       <div id="fa-list" class="fa-grid"></div>
       <p class="fa-actions"><button class="btn" id="fa-more" type="button" hidden>Show more free agents</button></p>
       <p id="fa-empty" class="updated" hidden>No free agents are listed yet. Be the first: use Add yourself.</p>
+      <section class="rtr" aria-labelledby="rtr-h">
+        <h2 id="rtr-h">Get The Road Trip Report</h2>
+        <p>New senior tournaments and players looking for a team, by email. Free.</p>
+        <form id="rtr-form" action="https://app.kit.com/forms/10168040/subscriptions" method="post">
+          <label for="rtr-email">Email address</label>
+          <input id="rtr-email" type="email" name="email_address" autocomplete="email" required>
+          <button type="submit" class="btn">Sign me up</button>
+        </form>
+        <p id="rtr-msg" aria-live="polite"></p>
+        <style>.rtr{max-width:640px;margin:24px 0;padding:18px;border:2px solid var(--ball,#f5b01c);border-radius:6px}.rtr label{display:block;font-weight:700;margin-bottom:6px}.rtr input{box-sizing:border-box;width:100%;max-width:360px;font:inherit;padding:11px;border-radius:4px;border:1px solid #c9d2e3;margin:0 8px 8px 0}</style>
+        <script>
+        (function () {
+          var f = document.getElementById("rtr-form"), m = document.getElementById("rtr-msg"), b = f.querySelector("button");
+          if (!window.fetch) return;
+          f.addEventListener("submit", function (e) {
+            e.preventDefault(); b.disabled = true; m.textContent = "Joining...";
+            fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+              .then(function (r) { return r.json().then(function (d) { if (!r.ok || (d.status && d.status !== "success")) throw 0; }); })
+              .then(function () {
+                f.reset(); m.textContent = "Thanks! Check your email and tap the confirm button.";
+                if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "signup-freeagents", title: "Newsletter signup (freeagents)", event: true });
+              })
+              .catch(function () { m.textContent = "That did not go through. Please try again."; })
+              .then(function () { b.disabled = false; });
+          });
+        })();
+        </script>
+      </section>
       <section class="bats-strip" aria-labelledby="bs-h">
         <h2 id="bs-h">Bats players are swinging</h2>
         <p>Watch real player reviews, then use our codes when you buy.</p>
